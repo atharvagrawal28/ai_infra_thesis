@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hidden Physical Economy Beneath AI Infrastructure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Syne:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg-void:#010108;--bg-surface:#07070f;--bg-elevated:#0e0e1c;
+  --blue:#4facfe;--cyan:#00e5ff;--amber:#ffb347;--red:#ff4757;
+  --green:#2ed573;--purple:#a29bfe;--teal:#00cec9;--lime:#7bed9f;--orange:#ff6348;
+  --text-primary:#dde4f5;--text-secondary:#8a9bc0;--text-muted:#3d4d68;
+  --border:rgba(255,255,255,0.055);--border-a:rgba(79,172,254,0.22);
+  --ff-d:'Cormorant Garamond',Georgia,serif;
+  --ff-b:'Syne',-apple-system,sans-serif;
+  --ff-m:'IBM Plex Mono','Courier New',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg-void);color:var(--text-primary);font-family:var(--ff-b);overflow-x:hidden;line-height:1.7}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:.4}
+/* progress */
+#pg{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--cyan));width:0%;z-index:10001;transition:width .08s linear}
+/* nav */
+nav{position:fixed;top:2px;left:0;right:0;z-index:10000;padding:.85rem 2.5rem;background:rgba(1,1,8,.93);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:2rem}
+.nav-brand{font-family:var(--ff-m);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);opacity:.8}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-family:var(--ff-m);font-size:.6rem;letter-spacing:.08em;color:var(--text-muted);text-decoration:none;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--cyan)}
+.nav-date{font-family:var(--ff-m);font-size:.58rem;color:var(--text-muted);white-space:nowrap}
+/* containers */
+.wrap{max-width:1160px;margin:0 auto;padding:0 2.5rem}
+/* typography */
+.d-xl{font-family:var(--ff-d);font-size:clamp(2.5rem,7vw,6.5rem);font-weight:300;line-height:1.04;letter-spacing:-.025em}
+.d-lg{font-family:var(--ff-d);font-size:clamp(1.8rem,4vw,3.8rem);font-weight:300;line-height:1.08;letter-spacing:-.02em}
+.d-md{font-family:var(--ff-d);font-size:clamp(1.3rem,2.5vw,2.2rem);font-weight:300}
+.mono{font-family:var(--ff-m)}
+.label{font-family:var(--ff-m);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-secondary)}
+.label-b{font-family:var(--ff-m);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+.body{font-size:.9rem;line-height:1.88;color:var(--text-secondary)}
+/* animations */
+.ai{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.ai.vis{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.45s}
+@keyframes fup{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8rem 2.5rem 5rem;position:relative;overflow:hidden}
+.hbg{position:absolute;inset:0;background:radial-gradient(ellipse 65% 65% at 50% 55%,rgba(79,172,254,.05) 0%,transparent 72%),radial-gradient(ellipse 35% 35% at 20% 80%,rgba(0,229,255,.025) 0%,transparent 60%),var(--bg-void)}
+.hgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(79,172,254,.038) 1px,transparent 1px),linear-gradient(90deg,rgba(79,172,254,.038) 1px,transparent 1px);background-size:55px 55px;mask-image:radial-gradient(ellipse 85% 85% at 50% 50%,black 30%,transparent 100%);animation:gs 30s linear infinite}
+@keyframes gs{to{transform:translate(55px,55px)}}
+.hc{position:relative;z-index:1;max-width:1000px;margin:0 auto}
+.htag{display:flex;align-items:center;gap:1rem;margin-bottom:2rem;opacity:0;animation:fup .7s .15s forwards}
+.htag-line{width:36px;height:1px;background:var(--blue)}
+.hh{opacity:0;animation:fup .7s .4s forwards;margin-bottom:1.75rem}
+.hh em{font-style:italic;color:var(--blue)}
+.hsub{opacity:0;animation:fup .7s .7s forwards;max-width:600px;margin-bottom:3rem}
+.hfoot{opacity:0;animation:fup .7s .95s forwards;border-top:1px solid var(--border);padding-top:2rem;display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.hrt{font-family:var(--ff-m);font-size:.68rem;letter-spacing:.08em;line-height:2.3;color:var(--text-primary)}
+.hstats{display:flex;gap:2.5rem;flex-wrap:wrap}
+.hstat .n{font-family:var(--ff-m);font-size:1.55rem;font-weight:500;color:var(--cyan);display:block}
+.hstat .l{font-family:var(--ff-m);font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)}
+.scroll-h{opacity:0;animation:fup .7s 1.35s forwards;position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.scroll-h .st{font-family:var(--ff-m);font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-muted)}
+.scroll-l{width:1px;height:40px;background:linear-gradient(var(--blue),transparent);animation:sp 2.2s infinite}
+@keyframes sp{0%,100%{opacity:.25}55%{opacity:1}}
+/* SECTIONS common */
+section{padding:7rem 0;position:relative}
+.sec-hd{margin-bottom:3.5rem}
+.sec-tag{display:inline-flex;align-items:center;gap:.75rem;margin-bottom:1.4rem}
+.sec-dot{width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.divider{width:55px;height:1px;background:linear-gradient(90deg,var(--blue),transparent);margin:1.4rem 0}
+.glass{background:rgba(14,14,28,.88);border:1px solid var(--border);border-radius:12px;padding:1.75rem;backdrop-filter:blur(12px);transition:border-color .3s}
+.glass:hover{border-color:var(--border-a)}
+/* THESIS */
+#thesis{background:var(--bg-surface)}
+.split2{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin:3rem 0}
+.side-lbl{display:inline-block;font-family:var(--ff-m);font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;padding:.3rem .85rem;border-radius:20px;margin-bottom:1.4rem}
+.tv .side-lbl{background:rgba(79,172,254,.1);color:var(--blue);border:1px solid rgba(79,172,254,.3)}
+.th .side-lbl{background:rgba(0,229,255,.08);color:var(--cyan);border:1px solid rgba(0,229,255,.3)}
+.ti-list{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.ti{display:flex;align-items:center;gap:.9rem;padding:.65rem .9rem;border-radius:7px;border-left:2px solid;background:rgba(255,255,255,.02)}
+.tv .ti{border-color:rgba(79,172,254,.3)}
+.th .ti{border-color:rgba(0,229,255,.4)}
+.ti .ico{font-size:1rem;width:1.6rem;text-align:center}
+.ti .t{font-size:.83rem;color:var(--text-secondary)}
+.kms{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-top:3.5rem}
+.km{background:var(--bg-void);padding:1.5rem;text-align:center}
+.km .v{font-family:var(--ff-m);font-size:1.6rem;font-weight:500;color:var(--blue);display:block;margin-bottom:.3rem}
+.km .l{font-size:.58rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.1em}
+/* chart wrap */
+.cw{padding:1.75rem;border:1px solid var(--border);border-radius:12px;background:var(--bg-elevated);margin-top:3rem}
+.cl{font-family:var(--ff-m);font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem}
+/* THERMAL */
+#thermal{background:var(--bg-void)}
+.rack-wrap{margin:3rem 0}
+.rack-rows{display:flex;flex-direction:column;gap:1rem}
+.rrow{display:grid;grid-template-columns:185px 1fr 90px;align-items:center;gap:1.1rem;opacity:0;transform:translateX(-16px);transition:opacity .55s,transform .55s}
+.rrow.vis{opacity:1;transform:translateX(0)}
+.rl{text-align:right}
+.rl .rn{font-family:var(--ff-m);font-size:.66rem;color:var(--text-secondary);display:block;margin-bottom:.12rem}
+.rl .ry{font-family:var(--ff-m);font-size:.55rem;color:var(--text-muted)}
+.rbc{position:relative;height:40px;background:rgba(255,255,255,.03);border-radius:4px;border:1px solid var(--border)}
+.rbi{border-radius:3px;height:100%;overflow:hidden;position:relative}
+.rf{position:absolute;top:0;left:0;height:100%;width:0%;transition:width 1.3s cubic-bezier(.4,0,.2,1);display:flex;align-items:center;padding-left:.8rem;border-radius:3px}
+.rkw{font-family:var(--ff-m);font-size:.7rem;font-weight:500;white-space:nowrap}
+.air-ln{position:absolute;top:-10px;bottom:-10px;left:10%;width:1px;border-left:1px dashed rgba(255,71,87,.55);z-index:5}
+.air-lb{position:absolute;top:-22px;left:4px;font-family:var(--ff-m);font-size:.48rem;color:var(--red);text-transform:uppercase;letter-spacing:.07em;white-space:nowrap}
+.tag{font-family:var(--ff-m);font-size:.55rem;text-transform:uppercase;letter-spacing:.08em;padding:.2rem .65rem;border-radius:20px;text-align:center;white-space:nowrap}
+.tag-a{background:rgba(79,172,254,.1);color:var(--blue);border:1px solid rgba(79,172,254,.3)}
+.tag-l{background:rgba(255,179,71,.1);color:var(--amber);border:1px solid rgba(255,179,71,.3)}
+.tag-c{background:rgba(255,71,87,.1);color:var(--red);border:1px solid rgba(255,71,87,.3)}
+.ti2{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:3.5rem}
+.ins{padding:1.75rem;border-radius:12px;border:1px solid var(--border);background:var(--bg-surface)}
+.ins .il{font-family:var(--ff-m);font-size:.55rem;text-transform:uppercase;letter-spacing:.15em;margin-bottom:.55rem;color:var(--blue)}
+.ins .is{font-family:var(--ff-m);font-size:2.2rem;font-weight:500;color:var(--text-primary);line-height:1;margin-bottom:.5rem}
+.ins .id{font-size:.83rem;color:var(--text-secondary);line-height:1.7}
+/* BOTTLENECKS */
+#bottlenecks{background:var(--bg-surface)}
+.c3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem}
+.cc{border-radius:14px;padding:2rem 1.65rem}
+.cc-e{border:1px solid rgba(79,172,254,.28);background:rgba(79,172,254,.025)}
+.cc-t{border:1px solid rgba(255,179,71,.28);background:rgba(255,179,71,.025)}
+.cc-w{border:1px solid rgba(0,229,255,.28);background:rgba(0,229,255,.025)}
+.cc-ico{font-size:1.7rem;margin-bottom:1.1rem;display:block}
+.cc-ti{font-family:var(--ff-d);font-size:1.65rem;font-weight:300;margin-bottom:.5rem}
+.cc-e .cc-ti{color:var(--blue)}.cc-t .cc-ti{color:var(--amber)}.cc-w .cc-ti{color:var(--cyan)}
+.cc-b{font-size:.82rem;color:var(--text-secondary);line-height:1.72;margin-bottom:1.15rem}
+.cc-s{display:flex;flex-direction:column;gap:.5rem;padding-top:1.1rem;border-top:1px solid var(--border)}
+.csr{display:flex;justify-content:space-between}
+.csk{font-family:var(--ff-m);font-size:.58rem;color:var(--text-muted)}
+.csv{font-family:var(--ff-m);font-size:.65rem;font-weight:500}
+.cc-e .csv{color:var(--blue)}.cc-t .csv{color:var(--amber)}.cc-w .csv{color:var(--cyan)}
+/* table */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;border-radius:12px;border:1px solid var(--border);overflow:hidden;margin-top:3rem}
+.tbl th{background:var(--bg-elevated);padding:.85rem 1.2rem;text-align:left;font-family:var(--ff-m);font-size:.55rem;text-transform:uppercase;letter-spacing:.14em;color:var(--text-muted);border-bottom:1px solid var(--border)}
+.tbl td{padding:.85rem 1.2rem;font-size:.82rem;color:var(--text-secondary);border-bottom:1px solid var(--border);background:var(--bg-surface)}
+.tbl tr:last-child td{border-bottom:none}
+.hl{color:var(--text-primary);font-weight:500}.good{color:var(--green)}.bad{color:var(--red)}.acc{color:var(--cyan)}
+/* CHAIN */
+#chain{background:var(--bg-void)}
+.chain{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.crow{display:grid;grid-template-columns:160px 1fr 200px;border-bottom:1px solid var(--border);opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s,background .25s}
+.crow.vis{opacity:1;transform:translateY(0)}
+.crow:last-child{border-bottom:none}
+.crow:hover{background:rgba(255,255,255,.015)}
+.ch-hd{background:rgba(0,0,0,.2)}
+.cl{padding:1.1rem 1.2rem;border-right:1px solid var(--border);display:flex;align-items:center}
+.cbdg{display:inline-block;font-family:var(--ff-m);font-size:.55rem;letter-spacing:.09em;text-transform:uppercase;padding:.25rem .65rem;border-radius:20px}
+.cb{padding:1.1rem 1.2rem;border-right:1px solid var(--border);display:flex;flex-direction:column;justify-content:center}
+.cb .bt{font-size:.84rem;font-weight:500;color:var(--text-primary);margin-bottom:.18rem}
+.cb .bd{font-size:.76rem;color:var(--text-secondary)}
+.cc2{padding:1.1rem 1.2rem;font-size:.72rem;color:var(--text-secondary);font-family:var(--ff-m);line-height:1.9}
+.bl-e{background:rgba(79,172,254,.1);color:var(--blue);border:1px solid rgba(79,172,254,.3)}
+.bl-t{background:rgba(255,179,71,.1);color:var(--amber);border:1px solid rgba(255,179,71,.3)}
+.bl-f{background:rgba(162,155,254,.1);color:var(--purple);border:1px solid rgba(162,155,254,.3)}
+.bl-w{background:rgba(0,229,255,.1);color:var(--cyan);border:1px solid rgba(0,229,255,.3)}
+.bl-c{background:rgba(46,213,115,.1);color:var(--green);border:1px solid rgba(46,213,115,.3)}
+.bl-en{background:rgba(123,237,159,.1);color:var(--lime);border:1px solid rgba(123,237,159,.3)}
+/* COMPANIES */
+.co{padding:5.5rem 0;border-bottom:1px solid var(--border)}
+.co:nth-child(even){background:var(--bg-surface)}
+.coh{display:grid;grid-template-columns:1fr auto;align-items:start;gap:2rem;margin-bottom:2.5rem;padding-bottom:2rem;border-bottom:1px solid var(--border)}
+.con{font-family:var(--ff-d);font-size:clamp(1.8rem,3.5vw,3rem);font-weight:300;line-height:1.1;margin-bottom:.35rem}
+.cot{font-family:var(--ff-m);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:.7rem}
+.cob-bdg{display:inline-flex;align-items:center;gap:.4rem;padding:.26rem .85rem;border-radius:20px;font-family:var(--ff-m);font-size:.55rem;letter-spacing:.09em;text-transform:uppercase}
+.co-ins{padding:.6rem .9rem;border-radius:8px;font-family:var(--ff-m);font-size:.62rem;text-align:right;max-width:240px;line-height:1.65}
+.cog2{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin-bottom:2.5rem}
+.ct h3{font-family:var(--ff-m);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--text-muted);margin-bottom:.85rem}
+.ct p{font-size:.86rem;color:var(--text-secondary);line-height:1.85}
+.cc3{padding:1.3rem;border:1px solid var(--border);border-radius:12px;background:var(--bg-elevated)}
+.cog22{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+/* DII */
+.dii h4{font-family:var(--ff-m);font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-muted);margin-bottom:.85rem}
+.dii-r{margin-bottom:1.15rem}
+.dii-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.4rem}
+.dii-lb{font-family:var(--ff-m);font-size:.65rem;color:var(--text-secondary)}
+.dii-v{font-family:var(--ff-m);font-size:.75rem;font-weight:500}
+.dii-p{height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.dii-f{height:100%;border-radius:2px;width:0%;transition:width 1.6s cubic-bezier(.4,0,.2,1) .3s}
+.dii-td{font-family:var(--ff-m);font-size:.58rem;color:var(--text-muted);margin-top:.2rem}
+/* inv view */
+.iv{padding:1.3rem;border-radius:10px;border-left:3px solid}
+.iv h4{font-family:var(--ff-m);font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:.65rem}
+.iv p{font-size:.83rem;color:var(--text-secondary);line-height:1.72}
+/* risks */
+.rsk h4{font-family:var(--ff-m);font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-muted);margin-bottom:.7rem}
+.rpills{display:flex;flex-wrap:wrap;gap:.4rem}
+.rp{font-family:var(--ff-m);font-size:.58rem;padding:.22rem .65rem;border-radius:20px;background:rgba(255,71,87,.07);border:1px solid rgba(255,71,87,.2);color:rgba(255,100,110,.85)}
+/* PORTFOLIO */
+#portfolio{background:var(--bg-surface)}
+.pg9{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:2.5rem 0}
+.pc{padding:1.4rem;border-radius:10px;border:1px solid var(--border);background:var(--bg-elevated);transition:all .3s}
+.pc:hover{transform:translateY(-2px);border-color:var(--border-a)}
+.pc-n{font-size:.9rem;font-weight:600;color:var(--text-primary);margin-bottom:.18rem}
+.pc-l{font-family:var(--ff-m);font-size:.55rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.6rem}
+.pc-t{font-size:.76rem;color:var(--text-secondary);margin-bottom:.5rem;line-height:1.5}
+.pc-h{font-family:var(--ff-m);font-size:.58rem;padding:.18rem .55rem;border-radius:10px;display:inline-block}
+/* MISS */
+#miss{background:var(--bg-void)}
+.miss2{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.mc{padding:1.75rem;border-radius:12px}
+.mc.w{border:1px solid rgba(79,172,254,.2);background:rgba(79,172,254,.022)}
+.mc.i{border:1px solid rgba(0,229,255,.2);background:rgba(0,229,255,.022)}
+.mi{display:flex;gap:.85rem;margin-bottom:1.1rem}
+.mn{font-family:var(--ff-m);font-size:.65rem;color:var(--blue);padding-top:.05rem;min-width:1.3rem}
+.mt{font-size:.83rem;color:var(--text-secondary);line-height:1.72}
+/* CONCLUSION */
+#concl{background:var(--bg-void);min-height:85vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.cg{position:absolute;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(79,172,254,.05) 0%,transparent 70%);left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+.cc-inn{position:relative;z-index:1;text-align:center;max-width:840px;margin:0 auto;padding:0 2rem}
+.cr{width:1px;height:60px;background:linear-gradient(transparent,var(--blue));margin:0 auto 2rem}
+.final-q{font-family:var(--ff-d);font-size:clamp(2rem,4vw,3.8rem);font-weight:300;line-height:1.12;color:var(--text-primary);margin-bottom:2rem;font-style:italic}
+.final-q em{color:var(--blue);font-style:normal}
+/* RESPONSIVE */
+@media(max-width:920px){
+  nav .nav-links{display:none}
+  .split2,.cog2,.cog22,.ti2,.miss2{grid-template-columns:1fr}
+  .c3{grid-template-columns:1fr}
+  .kms{grid-template-columns:repeat(2,1fr)}
+  .crow{grid-template-columns:1fr}
+  .cl,.cb,.cc2{border-right:none;border-bottom:1px solid var(--border)}
+  .cc2{border-bottom:none}
+  .pg9{grid-template-columns:1fr 1fr}
+  .coh{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .rrow{grid-template-columns:95px 1fr 65px}
+  .pg9{grid-template-columns:1fr}
+}
+
+</style>
+</head>
+<body>
+
+<div id="pg"></div>
+
+<nav id="main-nav">
+  <div class="nav-brand">Hidden Physical Economy</div>
+  <ul class="nav-links">
+    <li><a href="#thesis">Thesis</a></li>
+    <li><a href="#thermal">Thermodynamics</a></li>
+    <li><a href="#bottlenecks">Bottlenecks</a></li>
+    <li><a href="#chain">Infrastructure</a></li>
+    <li><a href="#companies">Companies</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#miss">What&#39;s Missed</a></li>
+    <li><a href="#concl">Conclusion</a></li>
+  </ul>
+  <div class="nav-date">MAY 2026 · NISM · THEMATIC RESEARCH</div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+<div class="hbg"></div>
+<div class="hgrid"></div>
+<div class="hc wrap">
+  <div class="htag"><div class="htag-line" style="width:36px;height:1px;background:var(--blue)"></div><span class="label-b">Thematic Equity Research · May 2026 · India</span></div>
+  <div class="hh">
+    <h1 class="d-xl">Everyone sees<br>the AI revolution.<br><em>Almost nobody sees<br>the infrastructure beneath it.</em></h1>
+  </div>
+  <div class="hsub">
+    <p class="body">The most durable investment opportunity in the AI era is not GPUs, hyperscalers or software. It is the physical, thermodynamic, and chemical infrastructure that makes AI compute possible at scale. This report documents the hidden economy beneath.</p>
+  </div>
+  <div class="hfoot">
+    <div>
+      <div class="hrt">THE HIDDEN PHYSICAL ECONOMY BENEATH AI INFRASTRUCTURE<br>Dielectric Fluids · Industrial Cooling · Water Infrastructure · Renewable Power<br>Second-Order Beneficiaries of the AI Infrastructure Cycle</div>
+    </div>
+    <div class="hstats">
+      <div class="hstat"><span class="n">120kW</span><span class="l">Blackwell Rack</span></div>
+      <div class="hstat"><span class="n">6–12×</span><span class="l">Over Air Limit</span></div>
+      <div class="hstat"><span class="n">9</span><span class="l">Companies</span></div>
+      <div class="hstat"><span class="n">6</span><span class="l">Infra Layers</span></div>
+    </div>
+  </div>
+</div>
+<div class="scroll-h"><span class="st">Scroll to descend</span><div class="scroll-l"></div></div>
+</section>
+
+<!-- THESIS -->
+<section id="thesis">
+<div class="wrap">
+  <div class="sec-hd ai">
+    <div class="sec-tag"><div class="sec-dot"></div><span class="label">The Physical Economy Thesis</span></div>
+    <h2 class="d-lg">The secondary layer<br>the market has not priced</h2>
+    <div class="divider"></div>
+    <p class="body" style="max-width:680px">The dominant AI narrative has focused on compute hardware, hyperscaler capex, and software. A secondary layer of physical infrastructure is being systematically underappreciated — representing a more durable, less crowded, and potentially better risk-adjusted opportunity over a 3–5 year horizon.</p>
+  </div>
+  <div class="split2">
+    <div class="tv ai d1">
+      <span class="side-lbl">What Markets See</span>
+      <ul class="ti-list">
+        <li class="ti"><span class="ico">🖥️</span><span class="t">NVIDIA GPUs · H100 · B200 · AI chips · HBM memory</span></li>
+        <li class="ti"><span class="ico">☁️</span><span class="t">Hyperscalers · Microsoft · Google · Amazon · Meta</span></li>
+        <li class="ti"><span class="ico">💻</span><span class="t">Software ecosystems · model providers · AI applications</span></li>
+        <li class="ti"><span class="ico">📡</span><span class="t">High-bandwidth networking · InfiniBand · NVLink</span></li>
+        <li class="ti"><span class="ico">📊</span><span class="t">Capex announcements · revenue guidance · stretched multiples</span></li>
+      </ul>
+    </div>
+    <div class="th ai d2">
+      <span class="side-lbl">What Lies Beneath</span>
+      <ul class="ti-list">
+        <li class="ti"><span class="ico">🌡️</span><span class="t">120 kW per rack · liquid cooling mandatory · industrial refrigeration</span></li>
+        <li class="ti"><span class="ico">⚡</span><span class="t">Grid stress · transformer demand · renewable power procurement</span></li>
+        <li class="ti"><span class="ico">💧</span><span class="t">5.6B gallons annually · ZLD systems · ultrapure water treatment</span></li>
+        <li class="ti"><span class="ico">🔬</span><span class="t">Dielectric fluids · fluorochemicals · specialty refrigerants</span></li>
+        <li class="ti"><span class="ico">🏭</span><span class="t">Industrial pumps · cooling skids · water treatment · desalination</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="kms ai d3">
+    <div class="km"><span class="v">120kW</span><span class="l">Blackwell Rack Heat</span></div>
+    <div class="km"><span class="v">5.6B</span><span class="l">Google Water Gallons / yr</span></div>
+    <div class="km"><span class="v">5,000MW</span><span class="l">India DC FY27E</span></div>
+    <div class="km"><span class="v">+34%</span><span class="l">Microsoft Water YoY</span></div>
+  </div>
+  <div class="cw ai d4">
+    <div class="cl">India Data Center Installed Capacity — FY22 to FY27E (MW)</div>
+    <canvas id="dcChart" height="75"></canvas>
+    <p style="font-size:.65rem;color:var(--text-muted);margin-top:.9rem;font-family:var(--ff-m)">Source: JLL · CBRE India · Industry Estimates &nbsp;|&nbsp; 3–5× expansion FY24→FY27E &nbsp;|&nbsp; ~50–75% CAGR</p>
+  </div>
+</div>
+</section>
+
+<!-- THERMAL -->
+<section id="thermal">
+<div class="wrap">
+  <div class="sec-hd ai">
+    <div class="sec-tag"><div class="sec-dot" style="background:var(--amber)"></div><span class="label" style="color:var(--amber)">The Thermodynamic Wall</span></div>
+    <h2 class="d-lg" style="color:var(--text-primary)">AI compute creates<br>unavoidable physical heat</h2>
+    <div class="divider" style="background:linear-gradient(90deg,var(--amber),transparent)"></div>
+    <p class="body" style="max-width:680px">The Blackwell B200 GPU draws 700W — versus ~400W for H100 and ~250W for A100. A dense B200 cluster requires 120 kW of continuous heat removal per rack. Traditional air cooling manages ~10–20 kW. This gap is not a market preference. It is the laws of thermodynamics. Thermodynamics is not negotiable.</p>
+  </div>
+  <div class="rack-wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:.75rem">
+      <span class="label" style="color:var(--amber)">Rack Power Density Evolution</span>
+      <span style="font-family:var(--ff-m);font-size:.58rem;color:var(--red);display:flex;align-items:center;gap:.5rem">
+        <span style="width:20px;height:1px;border-top:1px dashed var(--red);display:inline-block"></span>Air cooling limit ≈ 20 kW/rack
+      </span>
+    </div>
+    <div class="rack-rows" id="rackRows">
+      <div class="rrow" data-w="7" data-d="0">
+        <div class="rl"><span class="rn">Traditional Server</span><span class="ry">2015 – 2020</span></div>
+        <div class="rbc"><div class="rbi"><div class="rf" style="background:linear-gradient(90deg,rgba(79,172,254,.5),rgba(79,172,254,.25))"><span class="rkw" style="color:var(--blue)">10–15 kW</span></div></div><div class="air-ln"><div class="air-lb">Air Limit</div></div></div>
+        <div class="tag tag-a">Air ✓</div>
+      </div>
+      <div class="rrow" data-w="13" data-d="110">
+        <div class="rl"><span class="rn">Standard Cloud</span><span class="ry">2020 – 2022</span></div>
+        <div class="rbc"><div class="rbi"><div class="rf" style="background:linear-gradient(90deg,rgba(79,172,254,.72),rgba(100,190,254,.4))"><span class="rkw" style="color:#b8dcff">15–25 kW</span></div></div><div class="air-ln"></div></div>
+        <div class="tag tag-a">Air ≈</div>
+      </div>
+      <div class="rrow" data-w="22" data-d="220">
+        <div class="rl"><span class="rn">A100 Cluster</span><span class="ry">2021 – 2023</span></div>
+        <div class="rbc"><div class="rbi"><div class="rf" style="background:linear-gradient(90deg,rgba(255,179,71,.68),rgba(255,179,71,.38))"><span class="rkw" style="color:var(--amber)">30–50 kW</span></div></div><div class="air-ln"></div></div>
+        <div class="tag tag-l">Liquid ↗</div>
+      </div>
+      <div class="rrow" data-w="37" data-d="330">
+        <div class="rl"><span class="rn">H100 Dense</span><span class="ry">2023 – 2025</span></div>
+        <div class="rbc"><div class="rbi"><div class="rf" style="background:linear-gradient(90deg,rgba(255,130,50,.78),rgba(255,100,30,.48))"><span class="rkw" style="color:var(--orange)">60–80 kW</span></div></div><div class="air-ln"></div></div>
+        <div class="tag tag-l">Liquid ✓</div>
+      </div>
+      <div class="rrow" data-w="62" data-d="440">
+        <div class="rl"><span class="rn">B200 / GB200 NVL72</span><span class="ry">2025 – 2026 · DEPLOYED</span></div>
+        <div class="rbc"><div class="rbi"><div class="rf" style="background:linear-gradient(90deg,rgba(255,71,87,.9),rgba(220,40,55,.58))"><span class="rkw" style="color:#ffa0aa">100–120 kW 🔥</span></div></div><div class="air-ln"></div></div>
+        <div class="tag tag-c">CRISIS</div>
+      </div>
+      <div class="rrow" data-w="100" data-d="550">
+        <div class="rl"><span class="rn">Next-Gen (2027+)</span><span class="ry">Projected</span></div>
+        <div class="rbc"><div class="rbi"><div class="rf" style="background:linear-gradient(90deg,rgba(150,0,18,.95),rgba(255,71,87,.65))"><span class="rkw" style="color:#ffccd0">150–200+ kW</span></div></div><div class="air-ln"></div></div>
+        <div class="tag tag-c">Immersion</div>
+      </div>
+    </div>
+    <div style="margin-top:1.15rem;padding:.85rem 1.15rem;background:rgba(255,71,87,.045);border:1px solid rgba(255,71,87,.18);border-radius:8px">
+      <p style="font-family:var(--ff-m);font-size:.66rem;color:rgba(255,90,105,.85)">↑ Blackwell racks exceed the air cooling threshold by 6–12×. This is a deployed reality at hyperscale data centers globally — not a future projection. Every successive GPU generation compounds physical infrastructure intensity. None reverse it.</p>
+    </div>
+  </div>
+  <div class="ti2 ai">
+    <div class="ins">
+      <p class="il">Thermodynamic Reality</p><p class="is">120kW</p>
+      <p class="id">Heat output per Blackwell rack — equivalent to ~400 household kettles running simultaneously, every second, continuously. This heat cannot accumulate even momentarily. It must be extracted or the hardware fails within minutes. Air cooling cannot do this. Full stop.</p>
+    </div>
+    <div class="ins">
+      <p class="il" style="color:var(--amber)">Air Cooling Ceiling</p><p class="is" style="color:var(--amber)">~20kW</p>
+      <p class="id">The maximum rack density manageable by conventional air cooling. At 700W per B200 chip and 72 chips per NVL72 rack, the Blackwell rack exceeds this by 6× minimum. Direct liquid cooling, immersion, and industrial refrigeration are thermodynamic necessities — not optional upgrades.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- BOTTLENECKS -->
+<section id="bottlenecks">
+<div class="wrap">
+  <div class="sec-hd ai">
+    <div class="sec-tag"><div class="sec-dot" style="background:var(--cyan)"></div><span class="label" style="color:var(--cyan)">Three Infrastructure Bottlenecks</span></div>
+    <h2 class="d-lg">Every GPU creates<br>upstream physical demand</h2>
+    <div class="divider" style="background:linear-gradient(90deg,var(--cyan),transparent)"></div>
+  </div>
+  <div class="c3">
+    <div class="cc cc-e ai">
+      <span class="cc-ico">⚡</span><h3 class="cc-ti">Electricity</h3>
+      <p class="cc-b">A 100 MW AI campus consumes electricity equivalent to a mid-sized Indian city. The IEA projects global data center demand doubles 2022–2026. India: ~900 MW (FY24) to 3,000–5,000 MW (FY27E) — a 3–5× expansion in three years. Every new gigawatt cascades upstream: transformers, grid modernisation, renewable contracts.</p>
+      <div class="cc-s">
+        <div class="csr"><span class="csk">India DC FY24</span><span class="csv">~900 MW</span></div>
+        <div class="csr"><span class="csk">India DC FY27E</span><span class="csv">~3,500–5,000 MW</span></div>
+        <div class="csr"><span class="csk">CAGR FY24→FY27</span><span class="csv">~50–75%</span></div>
+      </div>
+    </div>
+    <div class="cc cc-t ai d1">
+      <span class="cc-ico">🌡️</span><h3 class="cc-ti">Thermal</h3>
+      <p class="cc-b">Air cooling max: ~20 kW/rack at PUE 1.5–1.8. Direct Liquid Cooling enables 30–100+ kW/rack at PUE 1.05–1.15. Single-phase immersion: 200+ kW/rack at PUE ~1.02. The migration from air to liquid is irreversible. As GPU power density compounds, thermodynamics — not vendor preference — dictates the infrastructure layer.</p>
+      <div class="cc-s">
+        <div class="csr"><span class="csk">Air Cooling Max</span><span class="csv">~20 kW/rack</span></div>
+        <div class="csr"><span class="csk">Liquid Cooling Range</span><span class="csv">30–100+ kW/rack</span></div>
+        <div class="csr"><span class="csk">PUE Improvement</span><span class="csv">1.8 → 1.03</span></div>
+      </div>
+    </div>
+    <div class="cc cc-w ai d2">
+      <span class="cc-ico">💧</span><h3 class="cc-ti">Water</h3>
+      <p class="cc-b">Evaporative cooling: 1.8–2.5 litres per kWh of IT load. A 100 MW campus consumes ~1.4–2 billion litres annually. Microsoft's water consumption rose 34% YoY in FY23, directly attributed to AI. ZLD mandates and water scarcity across Indian tech hubs will force industrial-scale closed-loop recycling across every major campus.</p>
+      <div class="cc-s">
+        <div class="csr"><span class="csk">Google Annual (2022)</span><span class="csv">5.6B Gallons</span></div>
+        <div class="csr"><span class="csk">Microsoft YoY Growth</span><span class="csv">+34% FY23</span></div>
+        <div class="csr"><span class="csk">ZLD Recovery Rate</span><span class="csv">95–99%</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="ai d3">
+    <div style="margin-bottom:.9rem"><span class="label">Cooling Architecture Comparison — Why Air Cannot Scale with AI</span></div>
+    <table class="tbl">
+      <thead><tr><th>Architecture</th><th>Max Rack Density</th><th>PUE</th><th>Water Intensity</th><th>AI Suitability</th></tr></thead>
+      <tbody>
+        <tr><td class="hl">Air Cooling</td><td class="bad">~20 kW/rack</td><td class="bad">1.5–1.8</td><td>1.5–2.0 L/kWh</td><td class="bad">Insufficient for AI</td></tr>
+        <tr><td class="hl">Direct Liquid Cooling</td><td class="good">30–100+ kW/rack</td><td class="good">1.05–1.15</td><td>0.5–1.0 L/kWh</td><td class="good">Current AI Standard</td></tr>
+        <tr><td class="hl">Single-Phase Immersion</td><td class="acc">200+ kW/rack</td><td class="acc">1.02–1.05</td><td class="acc">Near-zero</td><td class="acc">Next-Gen AI Ready</td></tr>
+        <tr><td class="hl">Two-Phase Immersion</td><td class="acc">200+ kW/rack</td><td class="acc">&lt;1.02</td><td class="acc">Near-zero</td><td class="acc">Ultra-Dense AI</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</section>
+
+<!-- CHAIN -->
+<section id="chain">
+<div class="wrap">
+  <div class="sec-hd ai">
+    <div class="sec-tag"><div class="sec-dot" style="background:var(--green)"></div><span class="label" style="color:var(--green)">The Hidden Physical Economy</span></div>
+    <h2 class="d-lg">Six bottleneck layers.<br>Six investment categories.</h2>
+    <div class="divider" style="background:linear-gradient(90deg,var(--green),transparent)"></div>
+    <p class="body" style="max-width:680px">Every AI infrastructure bottleneck creates structural demand for specialist providers. The physical economy beneath AI can be understood as a chain of bottlenecks — each one unavoidable, each one a durable demand opportunity.</p>
+  </div>
+  <div class="chain ai d1" id="chainRows">
+    <div class="crow ch-hd" style="background:rgba(0,0,0,.35)">
+      <div class="cl"><span style="font-family:var(--ff-m);font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-muted)">Layer</span></div>
+      <div class="cb"><span style="font-family:var(--ff-m);font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-muted)">Physical Bottleneck</span></div>
+      <div class="cc2"><span style="font-family:var(--ff-m);font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-muted)">Portfolio Companies</span></div>
+    </div>
+    <div class="crow" data-d="0">
+      <div class="cl"><span class="cbdg bl-e">Electricity</span></div>
+      <div class="cb"><p class="bt">Grid stress &amp; transformer demand</p><p class="bd">Every new MW of AI load requires transformers, grid modernisation, and transmission upgrades upstream</p></div>
+      <div class="cc2">Savita Oil (transformer oils)<br>CleanMax · KPI Green</div>
+    </div>
+    <div class="crow" data-d="80">
+      <div class="cl"><span class="cbdg bl-t">Thermal</span></div>
+      <div class="cb"><p class="bt">Heat extraction from 100–120 kW racks</p><p class="bd">Liquid cooling becomes mandatory; air cooling ceases to function as a viable architecture</p></div>
+      <div class="cc2">Aeroflex (cooling skids)<br>Kirloskar Pneumatic<br>Savita (QuantiCool)</div>
+    </div>
+    <div class="crow" data-d="160">
+      <div class="cl"><span class="cbdg bl-f">Fluid Movement</span></div>
+      <div class="cb"><p class="bt">Cooling-water circulation &amp; pump reliability</p><p class="bd">Massive chilled-water loops require high-reliability, precision fluid-movement infrastructure at scale</p></div>
+      <div class="cc2">Kirloskar Brothers<br>Aeroflex (flexible flow)</div>
+    </div>
+    <div class="crow" data-d="240">
+      <div class="cl"><span class="cbdg bl-w">Water</span></div>
+      <div class="cb"><p class="bt">Cooling water recycling &amp; ZLD compliance</p><p class="bd">Municipal water sources unsustainable at hyperscale; closed-loop recycling and ultrapure water mandatory</p></div>
+      <div class="cc2">Ion Exchange (UPW, ZLD)<br>VA Tech Wabag</div>
+    </div>
+    <div class="crow" data-d="320">
+      <div class="cl"><span class="cbdg bl-c">Chemistry</span></div>
+      <div class="cb"><p class="bt">Dielectric fluids &amp; specialty refrigerants</p><p class="bd">Fluorinated and specialty fluids are the highest-specification cooling medium for mission-critical environments</p></div>
+      <div class="cc2">Navin Fluorine<br>Savita (QuantiCool)</div>
+    </div>
+    <div class="crow" data-d="400">
+      <div class="cl"><span class="cbdg bl-en">Energy</span></div>
+      <div class="cb"><p class="bt">Reliable, renewable, competitive electricity</p><p class="bd">Hyperscalers require 100% renewable commitments; captive C&amp;I solar the infrastructure layer enabling this</p></div>
+      <div class="cc2">CleanMax (C&amp;I solar)<br>KPI Green (CPP / IPP)</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- COMPANIES -->
+<section id="companies" style="padding:1rem 0 0">
+<div class="wrap" style="padding-top:4rem">
+  <div class="sec-hd ai">
+    <div class="sec-tag"><div class="sec-dot" style="background:var(--purple)"></div><span class="label" style="color:var(--purple)">Nine Companies · One Physical Infrastructure Thesis</span></div>
+    <h2 class="d-lg">Company-by-company<br>investment thesis</h2>
+    <div class="divider" style="background:linear-gradient(90deg,var(--purple),transparent)"></div>
+  </div>
+</div>
+</section>
+
+<!-- SAVITA OIL -->
+<div class="co" id="savita">
+<div class="wrap">
+  <div class="coh">
+    <div>
+      <p class="cot">Electricity Layer · Chemistry Layer</p>
+      <h2 class="con">Savita Oil Technologies</h2>
+      <div class="cob-bdg" style="background:rgba(79,172,254,.1);color:var(--blue);border:1px solid rgba(79,172,254,.3)">Dielectric Fluids · Transformer Oils · QuantiCool</div>
+    </div>
+    <div class="co-ins" style="background:rgba(79,172,254,.05);border:1px solid rgba(79,172,254,.2);color:var(--blue)">India's largest transformer oil manufacturer. ~33% domestic market share. QuantiCool immersion fluid: AI optionality the market is not pricing.</div>
+  </div>
+  <div class="cog2">
+    <div class="ct">
+      <h3>Investment Thesis</h3>
+      <p>The AI infrastructure cycle is fundamentally an electricity and thermodynamics story. Savita's ~33% domestic transformer oil share places it directly within India's electrical grid modernisation cycle — every new data center MW requires transformer infrastructure upstream. Its QuantiCool platform represents pre-mainstream optionality in immersion cooling, the fastest-growing thermal architecture in hyperscale AI. The market prices Savita as a commodity industrial oil processor. The embedded AI infrastructure optionality is effectively free at current multiples.</p>
+    </div>
+    <div class="cc3">
+      <div class="cl" style="margin-bottom:.85rem">Revenue vs OPM % — FY21 to FY26</div>
+      <canvas id="savitaChart" height="130"></canvas>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1rem">
+        <div style="text-align:center;padding:.6rem;background:rgba(255,255,255,.03);border-radius:6px"><span style="font-family:var(--ff-m);font-size:1rem;color:var(--blue);display:block">₹4,363Cr</span><span style="font-family:var(--ff-m);font-size:.52rem;color:var(--text-muted)">FY26 Sales</span></div>
+        <div style="text-align:center;padding:.6rem;background:rgba(255,255,255,.03);border-radius:6px"><span style="font-family:var(--ff-m);font-size:1rem;color:var(--green);display:block">16%</span><span style="font-family:var(--ff-m);font-size:.52rem;color:var(--text-muted)">FY26 ROCE</span></div>
+        <div style="text-align:center;padding:.6rem;background:rgba(255,255,255,.03);border-radius:6px"><span style="font-family:var(--ff-m);font-size:1rem;color:var(--amber);display:block">6%</span><span style="font-family:var(--ff-m);font-size:.52rem;color:var(--text-muted)">FY26 OPM</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="cog22">
+    <div class="dii ai">
+      <h4>Institutional (DII) Ownership — Conviction Signal</h4>
+      <div class="dii-r">
+        <div class="dii-top"><span class="dii-lb">Total DIIs</span><span class="dii-v" style="color:var(--blue)">13.18%</span></div>
+        <div class="dii-p"><div class="dii-f" style="background:var(--blue);width:0%" data-w="44"></div></div>
+        <div class="dii-td">↑ from 7.72% Jun-23 — nearly doubled in 3 years</div>
+      </div>
+      <div class="dii-r">
+        <div class="dii-top"><span class="dii-lb">SBI Energy Opps. Fund</span><span class="dii-v" style="color:var(--cyan)">6.63%</span></div>
+        <div class="dii-p"><div class="dii-f" style="background:var(--cyan);width:0%" data-w="22"></div></div>
+        <div class="dii-td">Built from nil → 6.63% — energy mandate validates electricity thesis</div>
+      </div>
+      <div class="dii-r">
+        <div class="dii-top"><span class="dii-lb">HDFC Trustee Balanced Adv.</span><span class="dii-v" style="color:var(--purple)">6.54%</span></div>
+        <div class="dii-p"><div class="dii-f" style="background:var(--purple);width:0%" data-w="22"></div></div>
+        <div class="dii-td">Stable large position — balance-sheet conviction</div>
+      </div>
+    </div>
+    <div>
+      <div class="iv" style="border-color:var(--blue);background:rgba(79,172,254,.04);margin-bottom:1.25rem">
+        <h4 style="color:var(--blue)">Investment View</h4>
+        <p>Savita is a commodity-linked industrial that owns a strategically valuable optionality asset (QuantiCool) which the market is not pricing. Base case: modest rerating as margins normalise toward 9–10% OPM. Bull case: step-change rerating if QuantiCool wins meaningful data-center contracts. Key risk: immersion cooling traction elusive, leaving Savita valued as commodity transformer oil processor.</p>
+      </div>
+      <div class="rsk"><h4>Key Risks</h4>
+      <div class="rpills">
+        <span class="rp">Crude oil spread volatility</span>
+        <span class="rp">QuantiCool unproven at scale</span>
+        <span class="rp">Base oil import dependency</span>
+        <span class="rp">Inventory cycle risk</span>
+      </div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- KIRLOSKAR BROTHERS -->
+<div class="co" id="kbl">
+<div class="wrap">
+  <div class="coh">
+    <div>
+      <p class="cot">Fluid Movement Layer</p>
+      <h2 class="con">Kirloskar Brothers</h2>
+      <div class="cob-bdg" style="background:rgba(0,229,255,.1);color:var(--cyan);border:1px solid rgba(0,229,255,.3)">Industrial Pumps · Cooling-Water Infrastructure · Global Operations</div>
+    </div>
+    <div class="co-ins" style="background:rgba(0,229,255,.05);border:1px solid rgba(0,229,255,.2);color:var(--cyan)">India's largest industrial pump manufacturer. The industrial plumbing of AI infrastructure. OPM expanding 7% → 14%. Net profit 4.5× in 5 years. Zero term debt.</div>
+  </div>
+  <div class="cog2">
+    <div class="ct">
+      <h3>Investment Thesis</h3>
+      <p>Modern hyperscale AI data centers are thermodynamic facilities as much as computing facilities. High-density GPU clusters require massive chilled-water loops, redundant cooling circuits, and high-reliability fluid movement — equipment categories where Kirloskar Brothers has 100+ years of accumulated engineering capability. The company is not an AI stock; it is the industrial plumbing of AI infrastructure. The EPC exit is improving margins structurally. The market continues to price this as a cyclical industrial while underlying business quality demonstrably improves.</p>
+    </div>
+    <div class="cc3">
+      <div class="cl" style="margin-bottom:.85rem">Revenue (₹Cr) vs OPM % — FY21 to FY26</div>
+      <canvas id="kblChart" height="130"></canvas>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1rem">
+        <div style="text-align:center;padding:.6rem;background:rgba(255,255,255,.03);border-radius:6px"><span style="font-family:var(--ff-m);font-size:1rem;color:var(--cyan);display:block">₹4,538Cr</span><span style="font-family:var(--ff-m);font-size:.52rem;color:var(--text-muted)">FY26 Sales</span></div>
+        <div style="text-align:center;padding:.6rem;background:rgba(255,255,255,.03);border-radius:6px"><span style="font-family:var(--ff-m);font-size:1rem;color:var(--green);display:block">14%</span><span style="font-family:var(--ff-m);font-size:.52rem;color:var(--text-muted)">FY26 OPM</span></div>
+        <div style="text-align:center;padding:.6rem;background:rgba(255,255,255,.03);border-radius:6px"><span style="font-family:var(--ff-m);font-size:1rem;color:var(--amber);display:block">₹3,564Cr</span><span style="font-family:var(--ff-m);font-size:.52rem;color:var(--text-muted)">Order Book</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="cog22">
+    <div class="dii ai">
+      <h4>Institutional (DII) Ownership</h4>
+      <div class="dii-r">
+        <div class="dii-top"><span class="dii-lb">Total DIIs</span><span class="dii-v" style="color:var(--cyan)">10.38%</span></div>
+        <div class="dii-p"><div class="dii-f" style="background:var(--cyan)" data-w="35"></div></div>
+        <div class="dii-td">Steady accumulation from 8.98% Jun-23</div>
+      </div>
+      <div class="dii-r">
+        <div class="dii-top"><span class="dii-lb">Nippon Life India (Sm. Cap)</span><span class="dii-v" style="color:var(--blue)">5.70%</span></div>
+        <div class="dii-p"><div class="dii-f" style="background:var(--blue)" data-w="19"></div></div>
+        <div class="dii-td">Unwavering hold — 12 quarters of structural conviction</div>
+      </div>
+      <div class="dii-r">
+        <div class="dii-top"><span class="dii-lb">Mahindra Manulife Value</span><span class="dii-v" style="color:var(--lime)">1.07%</span></div>
+        <div class="dii-p"><div class="dii-f" style="background:var(--lime)" data-w="4"></div></div>
+        <div class="dii-td">New FY26 entry — broadening institutional discovery</div>
+      </div>
+    </div>
+    <div>
+      <div class="iv" style="border-color:var(--cyan);background:rgba(0,229,255,.035);margin-bottom:1.25rem">
+        <h4 style="color:var(--cyan)">Investment View</h4>
+        <p>A margin-expansion and business-quality story structurally linked to cooling-infrastructure demand. Sustained 14% OPM on ₹5,000Cr+ revenue (FY27E) implies ~₹700Cr+ operating profit — not yet in market models. The debt-free balance sheet provides acquisition optionality for cooling-adjacent products. Market prices trailing cyclical multiples on a forward fundamentals story.</p>
+      </div>
+      <div class="rsk"><h4>Key Risks</h4>
+      <div class="rpills">
+        <span class="rp">Indirect AI linkage — rerating lag</span>
+        <span class="rp">Steel / pig iron inflation</span>
+        <span class="rp">Legacy EPC receivables</span>
+        <span class="rp">Industrial capex cyclicality</span>
+      </div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- AEROFLEX -->
+<div class="co" id="aeroflex">
+<div class="wrap">
+  <div class="coh">
+    <div>
+      <p class="cot">Thermal Layer · Fluid Movement Layer · Most Direct Link</p>
+      <h2 class="con">Aeroflex Industries</h2>
+      <div class="cob-bdg" style="background:rgba(255,179,71,.1);color:var(--amber);border:1px solid rgba(255,179,71,.3)">Liquid Cooling Skids · Flexible Flow · Data Center Cooling Infrastructure</div>
+    </div>
+    <div class="co-ins" style="background:rgba(255,179,71,.05);border:1px solid rgba(255,179,71,.2);color:var(--amber)">Exclusive arrangement with US liquid cooling provider. Capacity: 2,000 → 15,000 units by Q2FY27. Already in execution mode. This is a commercial contract, not a thematic optionality claim.</div>
+  </div>
+  <div class="cog2">
+    <div class="ct">
+      <h3>Investment Thesis</h3>
+      <p>The shift from air-cooling to direct liquid cooling is a multi-year, irreversible infrastructure migration. As GPU rack densities exceed 50–100 kW, thermodynamics becomes the constraint. Aeroflex manufactures precision-engineered liquid cooling skid assemblies — the fluid-management interface between facility cooling and server rack. The exclusive arrangement with a US liquid cooling provider represents a direct commercial link to hyperscale AI infrastructure procurement. OPM has improved from 15–16% (FY20–21) to 23% (FY26) as product mix shifts toward higher-specification fluid-transfer systems.</p>
+    </div>
+    <div class="cc3">
+      <div class="cl" style="margin-bottom:.85rem">Revenue (₹Cr) vs OPM % — FY21 to FY26</div>
+      <canvas id="aeroChart" height="130"></canvas>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1rem">
+        <div style="text-align:center;padding:.6rem;background:rgba(255,255,255,.03);border-radius:6px"><span style="font-family:var(--ff-m);font-size:1rem;color:var(--amber);display:block">₹442Cr</span><span style="font-family:var(--ff-m);font-size:.52rem;color:var(--text-muted)">FY26 Sales</span></div>
+        <div style="text-align:center;padding:.6rem;background:rgba(255,255,255,.03);border-radius:6px"><span style="font-family:var(--ff-m);font-size:1rem;color:var(--green);display:block">23%</span><span style="font-family:var(--ff-m);font-size:.52rem;color:var(--text-muted)">FY26 OPM</span></div>
+        <div style="text-align:center;padding:.6rem;background:rgba(255,255,255,.03);border-radius:6px"><span style="font-family:var(--ff-m);font-size:1rem;color:var(--cyan);display:block">25%</span><span style="font-family:var(--ff-m);font-size:.52rem;color:var(--text-muted)">5Y Rev CAGR</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="cog22">
+    <div class="dii ai">
+      <h4>Institutional (DII) Ownership</h4>
+      <div class="dii-r">
+        <div class="dii-top"><span class="dii-lb">Total DIIs</span><span class="dii-v" style="color:var(--amber)">3.80%</span></div>
+        <div class="dii-p"><div class="dii-f" style="background:var(--amber)" data-w="13"></div></div>
+        <div class="dii-td">Moderated from 6.76% — fund rotation, not thesis deterioration</div>
+      </div>
+      <div class="dii-r">
+        <div class="dii-top"><span class="dii-lb">Nippon Life India</span><span class="dii-v" style="color:var(--blue)">1.79%</span></div>
+        <div class="dii-p"><div class="dii-f" style="background:var(--blue)" data-w="6"></div></div>
+        <div class="dii-td">Maintained through volatility — conviction hold</div>
+      </div>
+    </div>
+    <div>
+      <div class="iv" style="border-color:var(--amber);background:rgba(255,179,71,.04);margin-bottom:1.25rem">
+        <h4 style="color:var(--amber)">Investment View</h4>
+        <p>The most direct Indian-listed participant in liquid cooling infrastructure for AI data centers. Exclusive arrangement is a commercial contract, not a concept. Every meaningful deployment win is a step-change revenue event. Bull case: capacity ramp to 15,000+ units at 22%+ OPM implies revenue well above current market expectations.</p>
+      </div>
+      <div class="rsk"><h4>Key Risks</h4>
+      <div class="rpills">
+        <span class="rp">Small scale — order volatility</span>
+        <span class="rp">Export concentration</span>
+        <span class="rp">Partner rollout pace</span>
+        <span class="rp">Working capital intensity at scale</span>
+      </div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- KIRLOSKAR PNEUMATIC -->
+<div class="co" id="kpcl">
+<div class="wrap">
+  <div class="coh">
+    <div>
+      <p class="cot">Thermal Layer · Industrial Refrigeration</p>
+      <h2 class="con">Kirloskar Pneumatic</h2>
+      <div class="cob-bdg" style="background:rgba(255,99,72,.1);color:var(--orange);border:1px solid rgba(255,99,72,.3)">Industrial Refrigeration · Compression Systems · Zephyros Ammonia Cooling</div>
+    </div>
+    <div class="co-ins" style="background:rgba(255,99,72,.05);border:1px solid rgba(255,99,72,.2);color:var(--orange)">OPM: 14% → 20%. Net profit 4× in 5 years. Highest DII conviction in portfolio at 26.53%. Zephyros ammonia cooling system launched for next-gen infrastructure.</div>
+  </div>
+  <div class="cog2">
+    <div class="ct">
+      <h3>Investment Thesis</h3>
+      <p>As AI data centers scale toward 50–100 MW+ campuses, their thermodynamic architecture increasingly resembles industrial refrigeration plants more than traditional server rooms. Centralised chilled-water plants, large-tonnage cooling equipment, and process-cooling compressors are the mechanical engineering layer beneath the compute layer. KPCL's compressor and refrigeration expertise positions it as the thermodynamic specialist. The 14% → 20% OPM trajectory is engineering-led, not commodity-led. Profit growth (4×) materially outpaces revenue growth (2.1×) — classic operating leverage.</p>
+    </div>
+    <div class="cc3">
+      <div class="cl" style="margin-bottom:.85rem">Revenue (₹Cr) vs OPM % — FY21 to FY26</div>
+      <canvas id="kpclChart" height="130"></canvas>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1rem">
+        <div style="text-align:center;padding:.6rem;background:rgba(255,255,255,.03);border-radius:6px"><span style="font-family:var(--ff-m);font-size:1rem;color:var(--orange);display:block">₹1,759Cr</span><span style="font-family:var(--ff-m);font-size:.52rem;color:var(--text-muted)">FY26 Sales</span></div>
+        <div style="text-align:center;padding:.6rem;background:rgba(255,255,255,.03);border-radius:6px"><span style="font-family:var(--ff-m);font-size:1rem;color:var(--green);display:block">20%</span><span style="font-family:var(--ff-m);font-size:.52rem;color:var(--text-muted)">FY26 OPM</span></div>
+        <div style="text-align:center;padding:.6rem;background:rgba(255,255,255,.03);border-radius:6px"><span style="font-family:var(--ff-m);font-size:1rem;color:var(--blue);display:block">26.5%</span><span style="font-family:var(--ff-m);font-size:.52rem;color:var(--text-muted)">DII Ownership</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="cog22">
+    <div class="dii ai">
+      <h4>Institutional (DII) Ownership — Highest in Portfolio</h4>
+      <div class="dii-r">
+        <div class="dii-top"><span class="dii-lb">Total DIIs</span><span class="dii-v" style="color:var(--orange)">26.53%</span></div>
+        <div class="dii-p"><div class="dii-f" style="background:var(--orange)" data-w="89"></div></div>
+        <div class="dii-td">Peak 32.30% — sector rotation reduced, thesis intact</div>
+      </div>
+      <div class="dii-r">
+        <div class="dii-top"><span class="dii-lb">Tata Small Cap Fund</span><span class="dii-v" style="color:var(--red)">8.22%</span></div>
+        <div class="dii-p"><div class="dii-f" style="background:var(--red)" data-w="27"></div></div>
+        <div class="dii-td">Built from 5.49% → 8.22% — progressive conviction build</div>
+      </div>
+      <div class="dii-r">
+        <div class="dii-top"><span class="dii-lb">Nippon Life India (Sm. Cap)</span><span class="dii-v" style="color:var(--blue)">6.33%</span></div>
+        <div class="dii-p"><div class="dii-f" style="background:var(--blue)" data-w="21"></div></div>
+        <div class="dii-td">Virtually unchanged 12 quarters — structural conviction</div>
+      </div>
+    </div>
+    <div>
+      <div class="iv" style="border-color:var(--orange);background:rgba(255,99,72,.04);margin-bottom:1.25rem">
+        <h4 style="color:var(--orange)">Investment View</h4>
+        <p>High-quality industrial engineering company undergoing structural OPM expansion from 14% to a sustainable 20%+ level. At 20% OPM on ₹1,759Cr revenue (FY26), generating ₹350Cr+ EBITDA — deserves industrial engineering rerating multiples. Zephyros ammonia cooling provides credible next-gen data center cooling pathway.</p>
+      </div>
+      <div class="rsk"><h4>Key Risks</h4>
+      <div class="rpills">
+        <span class="rp">Industrial capex cyclicality</span>
+        <span class="rp">Chip efficiency improvements</span>
+        <span class="rp">Input cost volatility</span>
+        <span class="rp">Long execution cycles</span>
+      </div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ION EXCHANGE -->
+<div class="co" id="ionex">
+<div class="wrap">
+  <div class="coh">
+    <div>
+      <p class="cot">Water Layer · UPW · ZLD Infrastructure</p>
+      <h2 class="con">Ion Exchange India</h2>
+      <div class="cob-bdg" style="background:rgba(0,229,255,.1);color:var(--teal);border:1px solid rgba(0,229,255,.3)">Ultrapure Water Systems · Zero Liquid Discharge · Industrial Chemistry</div>
+    </div>
+    <div class="co-ins" style="background:rgba(0,206,201,.05);border:1px solid rgba(0,206,201,.2);color:var(--teal)">12 consecutive quarters of DII accumulation — 11.66% → 14.80%. Direct validated link to semiconductor + data center UPW applications.</div>
+  </div>
+  <div class="cog2">
+    <div class="ct">
+      <h3>Investment Thesis</h3>
+      <p>AI data centers are water-intensive to a degree not yet widely appreciated. Google disclosed 5.6 billion gallons of annual consumption; Microsoft's water use rose 34% YoY directly attributed to AI workloads. Future AI campuses in India's water-stressed tech hubs cannot draw indefinitely from municipal sources — they require closed-loop recycling, ultrapure water treatment for cooling circuits, and ZLD compliance. Ion Exchange is India's most complete industrial water treatment platform for exactly this requirement set. Management has explicitly acknowledged participation in semiconductor-linked UPW opportunities.</p>
+    </div>
+    <div class="cc3">
+      <div class="cl" style="margin-bottom:.85rem">Revenue (₹Cr) vs OPM % — FY21 to FY25</div>
+      <canvas id="ionChart" height="130"></canvas>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1rem">
+        <div style="text-align:center;padding:.6rem;background:rgba(255,255,255,.03);border-radius:6px"><span style="font-family:var(--ff-m);font-size:1rem;color:var(--teal);display:block">₹2,737Cr</span><span style="font-family:var(--ff-m);font-size:.52rem;color:var(--text-muted)">FY25 Revenue</span></div>
+        <div style="text-align:center;padding:.6rem;background:rgba(255,255,255,.03);border-radius:6px"><span style="font-family:var(--ff-m);font-size:1rem;color:var(--amber);display:block">11%</span><span style="font-family:var(--ff-m);font-size:.52rem;color:var(--text-muted)">FY25 OPM</span></div>
+        <div style="text-align:center;padding:.6rem;background:rgba(255,255,255,.03);border-radius:6px"><span style="font-family:var(--ff-m);font-size:1rem;color:var(--green);display:block">14.80%</span><span style="font-family:var(--ff-m);font-size:.52rem;color:var(--text-muted)">Total DIIs</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="cog22">
+    <div class="dii ai">
+      <h4>DII Ownership — Most Consistent in Portfolio</h4>
+      <div class="dii-r">
+        <div class="dii-top"><span class="dii-lb">Total DIIs</span><span class="dii-v" style="color:var(--teal)">14.80%</span></div>
+        <div class="dii-p"><div class="dii-f" style="background:var(--teal)" data-w="49"></div></div>
+        <div class="dii-td">↑ every single quarter for 12 consecutive quarters — 314 bps accumulation</div>
+      </div>
+      <div class="dii-r">
+        <div class="dii-top"><span class="dii-lb">Nippon Life India</span><span class="dii-v" style="color:var(--blue)">4.95%</span></div>
+        <div class="dii-p"><div class="dii-f" style="background:var(--blue)" data-w="16"></div></div>
+        <div class="dii-td">Built from 4.88% → 5.60%, partial rebalance</div>
+      </div>
+      <div class="dii-r">
+        <div class="dii-top"><span class="dii-lb">Franklin + HDFC + Abakkus + Sundaram</span><span class="dii-v" style="color:var(--purple)">Multi-fund</span></div>
+        <div class="dii-p"><div class="dii-f" style="background:var(--purple)" data-w="25"></div></div>
+        <div class="dii-td">Thesis validated across 5 independent fund mandates simultaneously</div>
+      </div>
+    </div>
+    <div>
+      <div class="iv" style="border-color:var(--teal);background:rgba(0,206,201,.04);margin-bottom:1.25rem">
+        <h4 style="color:var(--teal)">Investment View</h4>
+        <p>Structurally growing water infrastructure company with a direct, validated link to semiconductor and data center UPW applications. The 12-quarter unbroken DII accumulation is the strongest institutional validation signal in this report. Rerating trigger: Roha facility improving chemicals mix to reverse OPM compression toward 13–14%.</p>
+      </div>
+      <div class="rsk"><h4>Key Risks</h4>
+      <div class="rpills">
+        <span class="rp">EPC margin dilution</span>
+        <span class="rp">CCC trending to 50+ days</span>
+        <span class="rp">Roha commissioning risk</span>
+        <span class="rp">Global competition (Veolia, Suez)</span>
+      </div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- VA TECH WABAG -->
+<div class="co" id="wabag">
+<div class="wrap">
+  <div class="coh">
+    <div>
+      <p class="cot">Water Layer · Global · Desalination · ZLD</p>
+      <h2 class="con">VA Tech Wabag</h2>
+      <div class="cob-bdg" style="background:rgba(46,213,115,.1);color:var(--green);border:1px solid rgba(46,213,115,.3)">Desalination · Wastewater Recycling · Zero Liquid Discharge</div>
+    </div>
+    <div class="co-ins" style="background:rgba(46,213,115,.05);border:1px solid rgba(46,213,115,.2);color:var(--green)">Order book ~₹9,700Cr. OPM recovered from 8% → 13%. TTM net profit ₹341Cr. Global presence in water-scarce geographies exactly where data centers are expanding.</div>
+  </div>
+  <div class="cog2">
+    <div class="ct">
+      <h3>Investment Thesis</h3>
+      <p>The water bottleneck for AI infrastructure is approaching faster than power analysts anticipate. As hyperscalers build in water-stressed regions — India, Middle East, Southern Europe — they will require industrial-scale water recycling, ZLD compliance, and desalination to operate sustainably. VA Tech Wabag has already supplied water infrastructure to industrial and tech complexes in India and the Middle East. ZLD technology eliminates wastewater discharge entirely, converting all effluent to recovered water and dry solids — precisely the sustainability compliance architecture future AI campuses will require under increasing regulatory pressure.</p>
+    </div>
+    <div class="cc3">
+      <div class="cl" style="margin-bottom:.85rem">Revenue (₹Cr) vs Net Profit (₹Cr) — FY21 to TTM</div>
+      <canvas id="wabagChart" height="130"></canvas>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1rem">
+        <div style="text-align:center;padding:.6rem;background:rgba(255,255,255,.03);border-radius:6px"><span style="font-family:var(--ff-m);font-size:1rem;color:var(--green);display:block">₹3,686Cr</span><span style="font-family:var(--ff-m);font-size:.52rem;color:var(--text-muted)">TTM Revenue</span></div>
+        <div style="text-align:center;padding:.6rem;background:rgba(255,255,255,.03);border-radius:6px"><span style="font-family:var(--ff-m);font-size:1rem;color:var(--amber);display:block">13%</span><span style="font-family:var(--ff-m);font-size:.52rem;color:var(--text-muted)">FY25 OPM</span></div>
+        <div style="text-align:center;padding:.6rem;background:rgba(255,255,255,.03);border-radius:6px"><span style="font-family:var(--ff-m);font-size:1rem;color:var(--cyan);display:block">₹9,700Cr</span><span style="font-family:var(--ff-m);font-size:.52rem;color:var(--text-muted)">Order Book</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="cog22">
+    <div class="dii ai">
+      <h4>DII Ownership — Recent Re-Accumulation</h4>
+      <div class="dii-r">
+        <div class="dii-top"><span class="dii-lb">Total DIIs</span><span class="dii-v" style="color:var(--green)">5.77%</span></div>
+        <div class="dii-p"><div class="dii-f" style="background:var(--green)" data-w="19"></div></div>
+        <div class="dii-td">Recovered from 2.01% (Dec-24 trough) — highest tracked level</div>
+      </div>
+      <div class="dii-r">
+        <div class="dii-top"><span class="dii-lb">Motilal Oswal Small Cap</span><span class="dii-v" style="color:var(--cyan)">2.58%</span></div>
+        <div class="dii-p"><div class="dii-f" style="background:var(--cyan)" data-w="9"></div></div>
+        <div class="dii-td">Built from nil → 2.58% — fresh institutional discovery</div>
+      </div>
+    </div>
+    <div>
+      <div class="iv" style="border-color:var(--green);background:rgba(46,213,115,.04);margin-bottom:1.25rem">
+        <h4 style="color:var(--green)">Investment View</h4>
+        <p>Global water infrastructure company at the intersection of AI-driven water demand, Middle East desalination boom, and India's industrial water treatment growth. OPM recovery to 13% and TTM net profit of ₹341Cr represents a meaningful earnings inflection. Order book provides FY27–28 execution visibility. Water infrastructure thesis not yet institutionally crowded.</p>
+      </div>
+      <div class="rsk"><h4>Key Risks</h4>
+      <div class="rpills">
+        <span class="rp">CCC 220–250 days</span>
+        <span class="rp">Lumpy project revenue</span>
+        <span class="rp">MENA geopolitical exposure</span>
+        <span class="rp">Global EPC competition</span>
+      </div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- CLEANMAX -->
+<div class="co" id="cleanmax">
+<div class="wrap">
+  <div class="coh">
+    <div>
+      <p class="cot">Energy Layer · C&I Solar · Infrastructure Annuity</p>
+      <h2 class="con">CleanMax Enviro</h2>
+      <div class="cob-bdg" style="background:rgba(123,237,159,.1);color:var(--lime);border:1px solid rgba(123,237,159,.3)">C&I Solar · Captive Renewable Power · 1.6 GW+ Installed</div>
+    </div>
+    <div class="co-ins" style="background:rgba(123,237,159,.05);border:1px solid rgba(123,237,159,.2);color:var(--lime)">60% OPM. Net cash flow inflected from -₹64Cr (FY24) to +₹869Cr (FY26). Infrastructure annuity model. SBI Life + IndiaFirst Life + GSS India AIF institutional backing.</div>
+  </div>
+  <div class="cog2">
+    <div class="ct">
+      <h3>Investment Thesis</h3>
+      <p>AI data centers are the fastest-growing industrial electricity consumers globally. Microsoft signed over 10 GW of renewable energy PPAs. The Indian data center industry is projected to cross 5,000 MW by 2027, requiring dedicated renewable power procurement at scale. CleanMax's C&I renewable model is exactly the infrastructure layer that AI campuses require: stable, predictable, green electricity without capital expenditure. The cash flow inflection from -₹64Cr to +₹869Cr in FY26 is the signal that the platform has crossed the profitability inflection — the point at which every additional commissioned MW is pure profit accretion.</p>
+    </div>
+    <div class="cc3">
+      <div class="cl" style="margin-bottom:.85rem">Revenue (₹Cr) &amp; Cash Flow — FY21 to FY26</div>
+      <canvas id="cleanmaxChart" height="130"></canvas>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1rem">
+        <div style="text-align:center;padding:.6rem;background:rgba(255,255,255,.03);border-radius:6px"><span style="font-family:var(--ff-m);font-size:1rem;color:var(--lime);display:block">₹1,913Cr</span><span style="font-family:var(--ff-m);font-size:.52rem;color:var(--text-muted)">FY26 Revenue</span></div>
+        <div style="text-align:center;padding:.6rem;background:rgba(255,255,255,.03);border-radius:6px"><span style="font-family:var(--ff-m);font-size:1rem;color:var(--green);display:block">59%</span><span style="font-family:var(--ff-m);font-size:.52rem;color:var(--text-muted)">FY26 OPM</span></div>
+        <div style="text-align:center;padding:.6rem;background:rgba(255,255,255,.03);border-radius:6px"><span style="font-family:var(--ff-m);font-size:1rem;color:var(--cyan);display:block">+₹869Cr</span><span style="font-family:var(--ff-m);font-size:.52rem;color:var(--text-muted)">FY26 Net Cash</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="cog22">
+    <div class="dii ai">
+      <h4>DII Ownership — Long-Duration Capital Quality</h4>
+      <div class="dii-r">
+        <div class="dii-top"><span class="dii-lb">Total DIIs</span><span class="dii-v" style="color:var(--lime)">14.75%</span></div>
+        <div class="dii-p"><div class="dii-f" style="background:var(--lime)" data-w="49"></div></div>
+        <div class="dii-td">AIF + two life insurers = 10–15 year infrastructure mandate holders</div>
+      </div>
+      <div class="dii-r">
+        <div class="dii-top"><span class="dii-lb">SBI Life Insurance</span><span class="dii-v" style="color:var(--green)">3.32%</span></div>
+        <div class="dii-p"><div class="dii-f" style="background:var(--green)" data-w="11"></div></div>
+        <div class="dii-td">Insurance mandate — long-duration infrastructure allocation</div>
+      </div>
+      <div class="dii-r">
+        <div class="dii-top"><span class="dii-lb">GSS India Opps. AIF</span><span class="dii-v" style="color:var(--blue)">4.06%</span></div>
+        <div class="dii-p"><div class="dii-f" style="background:var(--blue)" data-w="14"></div></div>
+        <div class="dii-td">Infrastructure-focused AIF — platform quality validated</div>
+      </div>
+    </div>
+    <div>
+      <div class="iv" style="border-color:var(--lime);background:rgba(123,237,159,.04);margin-bottom:1.25rem">
+        <h4 style="color:var(--lime)">Investment View</h4>
+        <p>Infrastructure annuity platform at the point of cash-flow inflection. 60% OPM plus ₹869Cr net cash flow plus growing contracted capacity plus long-duration institutional backing. Key question: what valuation multiple does a scalable 60% OPM renewable infrastructure platform deserve? As AI-driven industrial electricity demand rises, captive C&I platforms command increasing strategic premium.</p>
+      </div>
+      <div class="rsk"><h4>Key Risks</h4>
+      <div class="rpills">
+        <span class="rp">Capital intensity / rate cycle</span>
+        <span class="rp">Open-access policy risk</span>
+        <span class="rp">Land / grid connectivity</span>
+        <span class="rp">Tariff competition</span>
+      </div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- KPI GREEN -->
+<div class="co" id="kpigreen">
+<div class="wrap">
+  <div class="coh">
+    <div>
+      <p class="cot">Energy Layer · Captive Solar · IPP · CPP / Sakhi Model</p>
+      <h2 class="con">KPI Green Energy</h2>
+      <div class="cob-bdg" style="background:rgba(46,213,115,.1);color:var(--green);border:1px solid rgba(46,213,115,.3)">Captive Solar · IPP Renewable Infrastructure · 1.8 GW Deployed</div>
+    </div>
+    <div class="co-ins" style="background:rgba(46,213,115,.05);border:1px solid rgba(46,213,115,.2);color:var(--green)">26× revenue in 5 years: ₹102Cr → ₹2,696Cr. Net profit 25×: ₹22Cr → ₹509Cr. Near-zero DII ownership = fresh institutional discovery catalyst.</div>
+  </div>
+  <div class="cog2">
+    <div class="ct">
+      <h3>Investment Thesis</h3>
+      <p>Gujarat is India's industrial powerhouse — home to chemicals, pharmaceuticals, textiles, and expanding data center infrastructure. As electricity-intensive industries require dedicated green power at scale, the CPP model that KPI Green specialises in becomes strategically critical. Hyperscalers purchasing power through commercial contracts rather than building own renewable assets are the ideal CPP customer — long-term, large-volume, credit-worthy, sustainability-committed. The Sakhi CPP model generates 15–25 year PPA-backed revenue: an infrastructure annuity with high cash flow predictability.</p>
+    </div>
+    <div class="cc3">
+      <div class="cl" style="margin-bottom:.85rem">Revenue (₹Cr) vs Net Profit (₹Cr) — FY21 to FY26</div>
+      <canvas id="kpiChart" height="130"></canvas>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1rem">
+        <div style="text-align:center;padding:.6rem;background:rgba(255,255,255,.03);border-radius:6px"><span style="font-family:var(--ff-m);font-size:1rem;color:var(--green);display:block">₹2,696Cr</span><span style="font-family:var(--ff-m);font-size:.52rem;color:var(--text-muted)">FY26 Revenue</span></div>
+        <div style="text-align:center;padding:.6rem;background:rgba(255,255,255,.03);border-radius:6px"><span style="font-family:var(--ff-m);font-size:1rem;color:var(--cyan);display:block">36%</span><span style="font-family:var(--ff-m);font-size:.52rem;color:var(--text-muted)">FY26 OPM</span></div>
+        <div style="text-align:center;padding:.6rem;background:rgba(255,255,255,.03);border-radius:6px"><span style="font-family:var(--ff-m);font-size:1rem;color:var(--amber);display:block">₹509Cr</span><span style="font-family:var(--ff-m);font-size:.52rem;color:var(--text-muted)">FY26 Net Profit</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="cog22">
+    <div class="dii ai">
+      <h4>DII Ownership — The Catalyst Is Institutional Discovery</h4>
+      <div class="dii-r">
+        <div class="dii-top"><span class="dii-lb">Total DIIs</span><span class="dii-v" style="color:var(--green)">0.64%</span></div>
+        <div class="dii-p"><div class="dii-f" style="background:var(--green)" data-w="2"></div></div>
+        <div class="dii-td">Near-zero institutional ownership = DII discovery event ahead</div>
+      </div>
+      <div style="padding:.85rem;background:rgba(46,213,115,.04);border:1px solid rgba(46,213,115,.15);border-radius:8px;margin-top:.75rem">
+        <p style="font-family:var(--ff-m);font-size:.64rem;color:rgba(123,237,159,.8)">KPI Green has been driven primarily by retail and HNI participation. As the company crosses market-cap thresholds and earnings scale reaches institutional mandate relevance, initial DII entry in a 55%+ CAGR infrastructure platform can be a significant re-rating trigger.</p>
+      </div>
+    </div>
+    <div>
+      <div class="iv" style="border-color:var(--green);background:rgba(46,213,115,.04);margin-bottom:1.25rem">
+        <h4 style="color:var(--green)">Investment View</h4>
+        <p>Fastest profitable scaling of any renewable infrastructure company in this portfolio. Gujarat industrial electricity demand + CPP model long-duration revenue quality + 55%+ revenue CAGR + improving profitability. Minimal institutional ownership is the key optionality — DII accumulation phase could create a meaningful re-rating event as thresholds are crossed.</p>
+      </div>
+      <div class="rsk"><h4>Key Risks</h4>
+      <div class="rpills">
+        <span class="rp">Aggressive leverage</span>
+        <span class="rp">Gujarat regulatory concentration</span>
+        <span class="rp">Solar tariff competition</span>
+        <span class="rp">Rapid scaling execution</span>
+      </div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- NAVIN FLUORINE -->
+<div class="co" id="navin">
+<div class="wrap">
+  <div class="coh">
+    <div>
+      <p class="cot">Chemistry Layer · Highest Quality · Anchor Position</p>
+      <h2 class="con">Navin Fluorine International</h2>
+      <div class="cob-bdg" style="background:rgba(162,155,254,.1);color:var(--purple);border:1px solid rgba(162,155,254,.3)">Specialty Fluorochemistry · Refrigerant Super-Cycle · Liquid Cooling Capex</div>
+    </div>
+    <div class="co-ins" style="background:rgba(162,155,254,.05);border:1px solid rgba(162,155,254,.2);color:var(--purple)">33% OPM FY26. Net profit +130% YoY to ₹664Cr. Active capex for liquid cooling products. 27–30% DII ownership: LIC, SBI, Axis, ICICI, Aditya Birla all significant holders.</div>
+  </div>
+  <div class="cog2">
+    <div class="ct">
+      <h3>Investment Thesis</h3>
+      <p>Navin Fluorine sits at the convergence of three simultaneous demand drivers: (1) Refrigerant super-cycle driven by global HFC phase-down under the Kigali Amendment, creating demand for HFO and next-generation low-GWP refrigerants; (2) Specialty and HPP chemistry demand from pharma, agrochem, and electronic chemicals; (3) Thermal management fluids for AI cooling — the most nascent but potentially highest-margin growth vector. The company has formally announced and commenced capex specifically for liquid cooling products. Fluorinated fluids are technically superior: chemically inert, thermally stable, non-flammable, capable of direct-contact cooling. No other Indian company occupies this product space.</p>
+    </div>
+    <div class="cc3">
+      <div class="cl" style="margin-bottom:.85rem">Revenue (₹Cr) vs OPM % — FY21 to FY26</div>
+      <canvas id="navinChart" height="130"></canvas>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1rem">
+        <div style="text-align:center;padding:.6rem;background:rgba(255,255,255,.03);border-radius:6px"><span style="font-family:var(--ff-m);font-size:1rem;color:var(--purple);display:block">₹3,314Cr</span><span style="font-family:var(--ff-m);font-size:.52rem;color:var(--text-muted)">FY26 Revenue</span></div>
+        <div style="text-align:center;padding:.6rem;background:rgba(255,255,255,.03);border-radius:6px"><span style="font-family:var(--ff-m);font-size:1rem;color:var(--green);display:block">33%</span><span style="font-family:var(--ff-m);font-size:.52rem;color:var(--text-muted)">FY26 OPM</span></div>
+        <div style="text-align:center;padding:.6rem;background:rgba(255,255,255,.03);border-radius:6px"><span style="font-family:var(--ff-m);font-size:1rem;color:var(--cyan);display:block">₹664Cr</span><span style="font-family:var(--ff-m);font-size:.52rem;color:var(--text-muted)">FY26 Net Profit</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="cog22">
+    <div class="dii ai">
+      <h4>DII Ownership — Most Comprehensive Institutional Validation</h4>
+      <div class="dii-r">
+        <div class="dii-top"><span class="dii-lb">Total DIIs</span><span class="dii-v" style="color:var(--purple)">27.61%</span></div>
+        <div class="dii-p"><div class="dii-f" style="background:var(--purple)" data-w="92"></div></div>
+        <div class="dii-td">LIC built from 1.4% → 10.08%; landmark institutional statement</div>
+      </div>
+      <div class="dii-r">
+        <div class="dii-top"><span class="dii-lb">SBI + Axis + ICICI + Aditya Birla + Nippon</span><span class="dii-v" style="color:var(--blue)">Multi-fund</span></div>
+        <div class="dii-p"><div class="dii-f" style="background:var(--blue)" data-w="50"></div></div>
+        <div class="dii-td">Breadth of institutional participation is unmatched in this portfolio</div>
+      </div>
+    </div>
+    <div>
+      <div class="iv" style="border-color:var(--purple);background:rgba(162,155,254,.04);margin-bottom:1.25rem">
+        <h4 style="color:var(--purple)">Investment View</h4>
+        <p>Highest-quality, highest-technology company in this portfolio. FY26 earnings recovery to ₹664Cr net profit validates structural superiority of fluorochemistry margins. Active liquid cooling capex positions in highest-specification AI thermal management category. At 30% DII ownership across LIC, SBI, Axis, ICICI, this is the portfolio's anchor position. Bull case: liquid cooling products creating a new ultra-high-margin revenue category.</p>
+      </div>
+      <div class="rsk"><h4>Key Risks</h4>
+      <div class="rpills">
+        <span class="rp">Specialty chem demand cyclicality</span>
+        <span class="rp">HFO capex vs global majors</span>
+        <span class="rp">Liquid cooling scale uncertain</span>
+        <span class="rp">Fluorite / HF sourcing</span>
+      </div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+<div class="wrap">
+  <div class="sec-hd ai">
+    <div class="sec-tag"><div class="sec-dot" style="background:var(--cyan)"></div><span class="label" style="color:var(--cyan)">Portfolio Architecture</span></div>
+    <h2 class="d-lg">Nine companies.<br>One physical infrastructure thesis.</h2>
+    <div class="divider" style="background:linear-gradient(90deg,var(--cyan),transparent)"></div>
+  </div>
+  <div class="pg9">
+    <div class="pc ai"><p class="pc-n">Savita Oil Technologies</p><p class="pc-l">Electricity · Chemistry</p><p class="pc-t">Transformer oils (~33% market share) + QuantiCool immersion cooling optionality</p><span class="pc-h" style="background:rgba(79,172,254,.1);color:var(--blue);border:1px solid rgba(79,172,254,.25)">Market Optionality</span></div>
+    <div class="pc ai d1"><p class="pc-n">Kirloskar Brothers</p><p class="pc-l">Fluid Movement</p><p class="pc-t">India's largest pump manufacturer · cooling-water circulation · OPM 7→14%</p><span class="pc-h" style="background:rgba(0,229,255,.1);color:var(--cyan);border:1px solid rgba(0,229,255,.25)">Quality Compounder</span></div>
+    <div class="pc ai d2"><p class="pc-n">Aeroflex Industries</p><p class="pc-l">Thermal · Fluid</p><p class="pc-t">Liquid cooling skids · exclusive US arrangement · 2K→15K units · OPM 23%</p><span class="pc-h" style="background:rgba(255,179,71,.1);color:var(--amber);border:1px solid rgba(255,179,71,.25)">Direct AI Link</span></div>
+    <div class="pc ai d1"><p class="pc-n">Kirloskar Pneumatic</p><p class="pc-l">Thermal</p><p class="pc-t">Industrial refrigeration · Zephyros ammonia cooling · OPM 14→20% · 26.5% DII</p><span class="pc-h" style="background:rgba(255,99,72,.1);color:var(--orange);border:1px solid rgba(255,99,72,.25)">High Conviction</span></div>
+    <div class="pc ai d2"><p class="pc-n">Ion Exchange India</p><p class="pc-l">Water · UPW · ZLD</p><p class="pc-t">12 consecutive quarters DII accumulation · validated UPW contracts · ₹2,737Cr revenue</p><span class="pc-h" style="background:rgba(0,206,201,.1);color:var(--teal);border:1px solid rgba(0,206,201,.25)">Institutional Favourite</span></div>
+    <div class="pc ai d3"><p class="pc-n">VA Tech Wabag</p><p class="pc-l">Water · Desalination</p><p class="pc-t">Global ZLD + desalination · ₹9,700Cr order book · OPM recovered to 13%</p><span class="pc-h" style="background:rgba(46,213,115,.1);color:var(--green);border:1px solid rgba(46,213,115,.25)">Global Platform</span></div>
+    <div class="pc ai d1"><p class="pc-n">CleanMax Enviro</p><p class="pc-l">Energy</p><p class="pc-t">1.6 GW C&I solar · 60% OPM · cash flow ₹-64Cr → ₹+869Cr · annuity model</p><span class="pc-h" style="background:rgba(123,237,159,.1);color:var(--lime);border:1px solid rgba(123,237,159,.25)">Infra Annuity</span></div>
+    <div class="pc ai d2"><p class="pc-n">KPI Green Energy</p><p class="pc-l">Energy</p><p class="pc-t">26× revenue in 5 years · CPP/Sakhi model · near-zero DII = discovery catalyst</p><span class="pc-h" style="background:rgba(46,213,115,.1);color:var(--green);border:1px solid rgba(46,213,115,.25)">Discovery Play</span></div>
+    <div class="pc ai d3"><p class="pc-n">Navin Fluorine</p><p class="pc-l">Chemistry · Anchor</p><p class="pc-t">33% OPM · ₹664Cr net profit · liquid cooling capex · 28% DII · anchor position</p><span class="pc-h" style="background:rgba(162,155,254,.1);color:var(--purple);border:1px solid rgba(162,155,254,.25)">Portfolio Anchor</span></div>
+  </div>
+  <div class="cw ai" style="margin-top:1rem">
+    <div class="cl" style="margin-bottom:1rem">Infrastructure Layer Coverage Map</div>
+    <canvas id="radarChart" height="75" style="max-width:500px;margin:0 auto;display:block"></canvas>
+  </div>
+</div>
+</section>
+
+<!-- WHAT MARKET IS MISSING -->
+<section id="miss">
+<div class="wrap">
+  <div class="sec-hd ai">
+    <div class="sec-tag"><div class="sec-dot" style="background:var(--red)"></div><span class="label" style="color:var(--red)">Why the Market is Missing This</span></div>
+    <h2 class="d-lg">The structural gap<br>between thesis and pricing</h2>
+    <div class="divider" style="background:linear-gradient(90deg,var(--red),transparent)"></div>
+  </div>
+  <div class="miss2 ai">
+    <div class="mc w">
+      <p style="font-family:var(--ff-m);font-size:.58rem;text-transform:uppercase;letter-spacing:.15em;color:var(--blue);margin-bottom:1.1rem">Why Markets Miss This</p>
+      <div class="mi"><span class="mn">01</span><span class="mt">The AI investment narrative is dominated by visible hardware and software — GPUs, hyperscalers, model companies. The physical infrastructure beneath is opaque, un-glamorous, and scattered across industrial sectors that equity analysts rarely cover with an AI lens.</span></div>
+      <div class="mi"><span class="mn">02</span><span class="mt">The companies in this thesis are categorised as commodity industrials, water engineering EPC contractors, or small-cap manufacturers — not as AI infrastructure plays. Sector classification creates systematic underpricing of the AI linkage.</span></div>
+      <div class="mi"><span class="mn">03</span><span class="mt">Second-order effects require a chain of reasoning: GPU → heat → cooling system → pump → water → treatment → electricity. Each step in that chain is one less analyst who follows through. The insight lives at the end of the chain.</span></div>
+      <div class="mi"><span class="mn">04</span><span class="mt">Thermodynamics is not routinely modelled by equity analysts. The 120 kW rack density figure — which entirely determines cooling system specifications — is unknown to most sector investors who have never opened an NVIDIA data sheet.</span></div>
+    </div>
+    <div class="mc i">
+      <p style="font-family:var(--ff-m);font-size:.58rem;text-transform:uppercase;letter-spacing:.15em;color:var(--cyan);margin-bottom:1.1rem">Investment Implication</p>
+      <div class="mi"><span class="mn" style="color:var(--cyan)">→</span><span class="mt">The hidden physical economy creates an investable inefficiency: companies with direct structural exposure to AI infrastructure growth are priced on cyclical industrial multiples rather than AI infrastructure multiples.</span></div>
+      <div class="mi"><span class="mn" style="color:var(--cyan)">→</span><span class="mt">The DII accumulation patterns documented across this portfolio — 12 consecutive quarters for Ion Exchange; near-doubling for Savita; progressive builds across Tata, SBI, Nippon — suggest institutional discovery is already underway, but not yet reflected in market pricing.</span></div>
+      <div class="mi"><span class="mn" style="color:var(--cyan)">→</span><span class="mt">The catalyst for rerating is not a surprise — it is simply time. As AI data center construction accelerates in India, the physical infrastructure procurement will become visible. When the revenue lines confirm, the thesis becomes consensus.</span></div>
+      <div class="mi"><span class="mn" style="color:var(--cyan)">→</span><span class="mt">The opportunity is to be positioned before the narrative closes the valuation gap — not after. The window is the 12–24 months before India's 3,000–5,000 MW data center buildout becomes procurement reality for every company in this report.</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CONCLUSION -->
+<section id="concl">
+<div class="cg"></div>
+<div class="cc-inn">
+  <div class="cr"></div>
+  <p class="label-b" style="display:block;margin-bottom:1.75rem;opacity:.8">Conclusion · May 2026</p>
+  <p class="final-q">"The AI trade<br>eventually becomes<br><em>an infrastructure trade.</em>"</p>
+  <p class="body" style="max-width:640px;margin:0 auto 3rem">AI compute creates unavoidable physical bottlenecks — in heat, electricity, water, cooling, and chemistry. These bottlenecks are not solvable by software. They are not solvable by more GPUs. They are solvable only by physical infrastructure. The companies that own this infrastructure own a structural position in the AI cycle that will not be arbitraged away.</p>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:750px;margin:0 auto;border:1px solid var(--border);border-radius:12px;overflow:hidden">
+    <div style="padding:1.5rem;text-align:center;border-right:1px solid var(--border)">
+      <p style="font-family:var(--ff-d);font-size:1.6rem;font-weight:300;color:var(--text-primary);margin-bottom:.3rem;font-style:italic">Base Case</p>
+      <p style="font-family:var(--ff-m);font-size:.62rem;color:var(--text-secondary)">Cyclical rerating as margins normalise and AI data center demand becomes visible in order books. 12–18 month horizon.</p>
+    </div>
+    <div style="padding:1.5rem;text-align:center;border-right:1px solid var(--border)">
+      <p style="font-family:var(--ff-d);font-size:1.6rem;font-weight:300;color:var(--blue);margin-bottom:.3rem;font-style:italic">Bull Case</p>
+      <p style="font-family:var(--ff-m);font-size:.62rem;color:var(--text-secondary)">AI infrastructure multiples applied to industrial cash flows as the AI linkage becomes consensus. QuantiCool, liquid cooling, ZLD contracts win at scale.</p>
+    </div>
+    <div style="padding:1.5rem;text-align:center">
+      <p style="font-family:var(--ff-d);font-size:1.6rem;font-weight:300;color:var(--purple);margin-bottom:.3rem;font-style:italic">Hidden Upside</p>
+      <p style="font-family:var(--ff-m);font-size:.62rem;color:var(--text-secondary)">India becomes a major AI infrastructure hub — Navin Fluorine / CleanMax / KPI Green capture structural renewable + specialty chemical demand at hyperscaler scale.</p>
+    </div>
+  </div>
+  <div style="margin-top:4rem;padding-top:2rem;border-top:1px solid var(--border)">
+    <p style="font-family:var(--ff-m);font-size:.58rem;color:var(--text-muted);text-align:center;line-height:2">THE HIDDEN PHYSICAL ECONOMY BENEATH AI INFRASTRUCTURE &nbsp;·&nbsp; THEMATIC RESEARCH &nbsp;·&nbsp; MAY 2026<br>Savita Oil · Kirloskar Brothers · Aeroflex · Kirloskar Pneumatic · Ion Exchange · VA Tech Wabag · CleanMax · KPI Green · Navin Fluorine</p>
+  </div>
+</div>
+</section>
+
+<script>
+
+// ── PROGRESS BAR ──
+window.addEventListener('scroll', () => {
+  const el = document.getElementById('pg');
+  const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+  if (el) el.style.width = pct + '%';
+});
+
+// ── SCROLL ANIMATE ──
+const observerOpts = { threshold: 0.12, rootMargin: '0px 0px -40px 0px' };
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+}, observerOpts);
+document.querySelectorAll('.ai').forEach(el => obs.observe(el));
+
+// ── RACK ROWS OBSERVER ──
+const rackObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const rows = e.target.querySelectorAll('.rrow');
+      rows.forEach(row => {
+        const d = parseInt(row.dataset.d || 0);
+        const w = row.dataset.w;
+        setTimeout(() => {
+          row.classList.add('vis');
+          const fill = row.querySelector('.rf');
+          if (fill) setTimeout(() => { fill.style.width = w + '%'; }, 80);
+        }, d);
+      });
+    }
+  });
+}, { threshold: 0.08 });
+const rr = document.getElementById('rackRows');
+if (rr) rackObs.observe(rr);
+
+// ── CHAIN ROWS ──
+const chainObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const rows = e.target.querySelectorAll('.crow');
+      rows.forEach((row, i) => {
+        setTimeout(() => row.classList.add('vis'), i * 90);
+      });
+    }
+  });
+}, { threshold: 0.06 });
+const cr = document.getElementById('chainRows');
+if (cr) chainObs.observe(cr);
+
+// ── DII BAR ANIMATIONS ──
+const diiObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.dii-f').forEach(bar => {
+        const w = bar.dataset.w || 0;
+        bar.style.width = w + '%';
+      });
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.dii').forEach(el => diiObs.observe(el));
+
+// ── NAV ACTIVE ──
+const sections = document.querySelectorAll('section[id], div[class="co"][id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+const navObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const id = e.target.id;
+      navLinks.forEach(a => {
+        a.classList.remove('active');
+        if (a.getAttribute('href') === '#' + id) a.classList.add('active');
+      });
+    }
+  });
+}, { threshold: 0.3 });
+sections.forEach(s => navObs.observe(s));
+
+// ── Chart.js defaults ──
+Chart.defaults.color = '#8a9bc0';
+Chart.defaults.borderColor = 'rgba(255,255,255,0.05)';
+Chart.defaults.font.family = "'IBM Plex Mono', monospace";
+Chart.defaults.font.size = 10;
+
+function lineChart(id, labels, datasets, opts={}) {
+  const ctx = document.getElementById(id);
+  if (!ctx) return;
+  new Chart(ctx, {
+    type: 'bar',
+    data: { labels, datasets },
+    options: {
+      responsive: true,
+      interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { display: datasets.length > 1, labels: { usePointStyle: true, pointStyle: 'circle', padding: 16, font: { size: 9 } } }, tooltip: { bodyFont: { size: 9 }, titleFont: { size: 9 } } },
+      scales: {
+        x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { font: { size: 9 } } },
+        y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { font: { size: 9 } } },
+        ...(opts.y2 ? { y2: { position: 'right', grid: { display: false }, ticks: { font: { size: 9 } }, ...opts.y2 } } : {})
+      },
+      animation: { duration: 1200, easing: 'easeInOutCubic' },
+      ...opts
+    }
+  });
+}
+
+// India DC Chart
+lineChart('dcChart',
+  ['FY22', 'FY23', 'FY24', 'FY25E', 'FY26E', 'FY27E'],
+  [{
+    label: 'Installed Capacity (MW)',
+    data: [650, 750, 900, 1500, 2200, 4000],
+    backgroundColor: (ctx) => {
+      const g = ctx.chart.ctx.createLinearGradient(0, 0, 0, 200);
+      g.addColorStop(0, 'rgba(79,172,254,0.55)');
+      g.addColorStop(1, 'rgba(79,172,254,0.08)');
+      return g;
+    },
+    borderColor: 'rgba(79,172,254,0.85)', borderWidth: 1.5, borderRadius: 4
+  }]
+);
+
+// helper for combo (bar + line)
+function comboChart(id, labels, barData, lineData, barColor, lineColor, barLabel, lineLabel) {
+  const ctx = document.getElementById(id);
+  if (!ctx) return;
+  new Chart(ctx, {
+    data: {
+      labels,
+      datasets: [
+        { type: 'bar', label: barLabel, data: barData,
+          backgroundColor: (ctx2) => { const g=ctx2.chart.ctx.createLinearGradient(0,0,0,200); g.addColorStop(0,barColor+'88'); g.addColorStop(1,barColor+'18'); return g; },
+          borderColor: barColor, borderWidth: 1.2, borderRadius: 3, yAxisID: 'y' },
+        { type: 'line', label: lineLabel, data: lineData,
+          borderColor: lineColor, backgroundColor: 'transparent',
+          pointBackgroundColor: lineColor, pointRadius: 3.5, pointHoverRadius: 5,
+          borderWidth: 2, tension: 0.4, yAxisID: 'y2' }
+      ]
+    },
+    options: {
+      responsive: true, interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { display: true, labels: { usePointStyle: true, pointStyle: 'circle', padding: 14, font: { size: 9 } } }, tooltip: { bodyFont: { size: 9 }, titleFont: { size: 9 } } },
+      scales: {
+        x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { font: { size: 9 } } },
+        y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { font: { size: 9 } }, title: { display: true, text: '₹ Cr', font: { size: 8 } } },
+        y2: { position: 'right', grid: { display: false }, ticks: { font: { size: 9 }, callback: v => v+'%' }, title: { display: true, text: 'OPM %', font: { size: 8 } } }
+      },
+      animation: { duration: 1200, easing: 'easeInOutCubic' }
+    }
+  });
+}
+
+comboChart('savitaChart', ['FY21','FY22','FY23','FY24','FY25','FY26'],
+  [1911,2937,3629,3740,3813,4363], [16,12,9,7,4,6],
+  '#4facfe','#ffb347','Revenue (₹Cr)','OPM %');
+
+comboChart('kblChart', ['FY21','FY22','FY23','FY24','FY25','FY26'],
+  [2717,3058,3730,4001,4492,4538], [9,7,11,13,14,12],
+  '#00e5ff','#2ed573','Revenue (₹Cr)','OPM %');
+
+comboChart('aeroChart', ['FY21','FY22','FY23','FY24','FY25','FY26'],
+  [144,241,269,318,376,442], [16,20,20,20,21,23],
+  '#ffb347','#7bed9f','Revenue (₹Cr)','OPM %');
+
+comboChart('kpclChart', ['FY21','FY22','FY23','FY24','FY25','FY26'],
+  [823,1021,1239,1323,1629,1759], [14,14,14,15,18,20],
+  '#ff6348','#a29bfe','Revenue (₹Cr)','OPM %');
+
+comboChart('ionChart', ['FY21','FY22','FY23','FY24','FY25'],
+  [1450,1577,1990,2348,2737], [14,14,13,12,11],
+  '#00cec9','#ffb347','Revenue (₹Cr)','OPM %');
+
+// VA Tech Wabag — revenue + net profit
+(function(){
+  const ctx = document.getElementById('wabagChart');
+  if (!ctx) return;
+  new Chart(ctx, {
+    data: {
+      labels: ['FY21','FY22','FY23','FY24','FY25','TTM'],
+      datasets: [
+        { type:'bar', label:'Revenue (₹Cr)', data:[2834,2979,2960,2856,3294,3686],
+          backgroundColor:(c)=>{const g=c.chart.ctx.createLinearGradient(0,0,0,200);g.addColorStop(0,'rgba(46,213,115,0.52)');g.addColorStop(1,'rgba(46,213,115,0.1)');return g;},
+          borderColor:'#2ed573',borderWidth:1.2,borderRadius:3,yAxisID:'y'},
+        { type:'line', label:'Net Profit (₹Cr)', data:[101,132,11,250,295,341],
+          borderColor:'#00e5ff',backgroundColor:'transparent',pointBackgroundColor:'#00e5ff',
+          pointRadius:3.5,borderWidth:2,tension:0.4,yAxisID:'y2'}
+      ]
+    },
+    options: {
+      responsive:true,interaction:{mode:'index',intersect:false},
+      plugins:{legend:{display:true,labels:{usePointStyle:true,pointStyle:'circle',padding:14,font:{size:9}}},tooltip:{bodyFont:{size:9},titleFont:{size:9}}},
+      scales:{
+        x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{font:{size:9}}},
+        y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{font:{size:9}},title:{display:true,text:'₹Cr',font:{size:8}}},
+        y2:{position:'right',grid:{display:false},ticks:{font:{size:9}},title:{display:true,text:'Net Profit ₹Cr',font:{size:8}}}
+      },
+      animation:{duration:1200,easing:'easeInOutCubic'}
+    }
+  });
+})();
+
+// CleanMax
+(function(){
+  const ctx = document.getElementById('cleanmaxChart');
+  if (!ctx) return;
+  new Chart(ctx, {
+    data: {
+      labels:['FY21','FY22','FY23','FY24','FY25','FY26'],
+      datasets:[
+        {type:'bar',label:'Revenue (₹Cr)',data:[621,702,930,1390,1496,1913],
+          backgroundColor:(c)=>{const g=c.chart.ctx.createLinearGradient(0,0,0,200);g.addColorStop(0,'rgba(123,237,159,0.48)');g.addColorStop(1,'rgba(123,237,159,0.08)');return g;},
+          borderColor:'#7bed9f',borderWidth:1.2,borderRadius:3,yAxisID:'y'},
+        {type:'line',label:'Net Cash Flow (₹Cr)',data:[24,-17,61,-64,279,869],
+          borderColor:'#4facfe',backgroundColor:'transparent',pointBackgroundColor:'#4facfe',
+          pointRadius:3.5,borderWidth:2,tension:0.4,yAxisID:'y2'}
+      ]
+    },
+    options:{
+      responsive:true,interaction:{mode:'index',intersect:false},
+      plugins:{legend:{display:true,labels:{usePointStyle:true,pointStyle:'circle',padding:14,font:{size:9}}},tooltip:{bodyFont:{size:9},titleFont:{size:9}}},
+      scales:{
+        x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{font:{size:9}}},
+        y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{font:{size:9}},title:{display:true,text:'Revenue ₹Cr',font:{size:8}}},
+        y2:{position:'right',grid:{display:false},ticks:{font:{size:9}},title:{display:true,text:'Cash Flow ₹Cr',font:{size:8}}}
+      },
+      animation:{duration:1200,easing:'easeInOutCubic'}
+    }
+  });
+})();
+
+// KPI Green
+(function(){
+  const ctx=document.getElementById('kpiChart');
+  if(!ctx)return;
+  new Chart(ctx,{
+    data:{
+      labels:['FY21','FY22','FY23','FY24','FY25','FY26'],
+      datasets:[
+        {type:'bar',label:'Revenue (₹Cr)',data:[102,230,644,1024,1735,2696],
+          backgroundColor:(c)=>{const g=c.chart.ctx.createLinearGradient(0,0,0,200);g.addColorStop(0,'rgba(46,213,115,0.5)');g.addColorStop(1,'rgba(46,213,115,0.08)');return g;},
+          borderColor:'#2ed573',borderWidth:1.2,borderRadius:3,yAxisID:'y'},
+        {type:'line',label:'Net Profit (₹Cr)',data:[22,43,110,162,325,509],
+          borderColor:'#00e5ff',backgroundColor:'transparent',pointBackgroundColor:'#00e5ff',
+          pointRadius:3.5,borderWidth:2,tension:0.4,yAxisID:'y2'}
+      ]
+    },
+    options:{
+      responsive:true,interaction:{mode:'index',intersect:false},
+      plugins:{legend:{display:true,labels:{usePointStyle:true,pointStyle:'circle',padding:14,font:{size:9}}},tooltip:{bodyFont:{size:9},titleFont:{size:9}}},
+      scales:{
+        x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{font:{size:9}}},
+        y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{font:{size:9}},title:{display:true,text:'Revenue ₹Cr',font:{size:8}}},
+        y2:{position:'right',grid:{display:false},ticks:{font:{size:9}},title:{display:true,text:'Net Profit ₹Cr',font:{size:8}}}
+      },
+      animation:{duration:1200,easing:'easeInOutCubic'}
+    }
+  });
+})();
+
+comboChart('navinChart',['FY21','FY22','FY23','FY24','FY25','FY26'],
+  [1179,1453,2077,2065,2349,3314],[26,24,26,19,23,33],
+  '#a29bfe','#00e5ff','Revenue (₹Cr)','OPM %');
+
+// Portfolio radar
+(function(){
+  const ctx=document.getElementById('radarChart');
+  if(!ctx)return;
+  new Chart(ctx,{
+    type:'radar',
+    data:{
+      labels:['Electricity','Thermal','Fluid Movement','Water','Chemistry','Energy'],
+      datasets:[
+        {label:'Portfolio Coverage',data:[8,9,8,9,8,9],
+          backgroundColor:'rgba(79,172,254,0.12)',borderColor:'rgba(79,172,254,0.7)',
+          pointBackgroundColor:'#4facfe',pointRadius:4,borderWidth:2}
+      ]
+    },
+    options:{
+      responsive:true,
+      plugins:{legend:{display:false}},
+      scales:{r:{
+        beginAtZero:true,max:10,
+        grid:{color:'rgba(255,255,255,0.06)'},
+        ticks:{display:false},
+        pointLabels:{font:{size:10,family:"'IBM Plex Mono'"},color:'#8a9bc0'}
+      }},
+      animation:{duration:1400,easing:'easeInOutCubic'}
+    }
+  });
+})();
+
+</script>
+</body>
+</html>
